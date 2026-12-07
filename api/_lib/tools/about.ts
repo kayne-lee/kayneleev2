@@ -12,6 +12,7 @@ const job = ({ image, id, shortPeriod, ...rest }: content.Job) => rest;
 const project = ({ image, id, short, ...rest }: content.Project) => ({
   ...rest,
   link: `https://${rest.link}`,
+  ...(rest.live && { live: `https://${rest.live}` }),
 });
 
 const matches = (needle: string | undefined, ...haystack: (string | undefined)[]) =>
@@ -40,7 +41,7 @@ export function resumeMarkdown(): string {
   }
   lines.push("## Projects");
   for (const p of projects) {
-    lines.push(`### ${p.title}`, `${p.tech.join(", ")} | https://${p.link}`, p.description, "");
+    lines.push(`### ${p.title}`, `${p.tech.join(", ")} | https://${p.link}${p.live ? ` | https://${p.live}` : ""}`, p.description, "");
   }
   lines.push("## Leadership and activities");
   for (const a of extracurriculars) {

@@ -128,6 +128,8 @@ export type Project = {
   description: string;
   tech: string[];
   link: string;
+  /** Live deployment, without the protocol, when the project is hosted. */
+  live?: string;
   /** Key into IMAGES in src/assets/images.ts. */
   image: string;
 };
@@ -138,9 +140,25 @@ export const projects: Project[] = [
     title: "Creator Circle: Turn Your Circle Into Brand Deals",
     short: "Creator Circle",
     description:
-      "A creators-only platform, live at creatorcircle.space, that finds the local brands already paying UGC creators and the shortest path to each one. It maps independent food spots from OpenStreetMap, checks Instagram collabs and TikToks to see who already works with creators, then matches your TikTok followers who have made content for those brands so you can ask for a warm intro. Seven agents handle the brand plan, brand research, intro ranking, clip picking and pitch writing, and every pitch carries a tracked link so you know when a brand opened it. Nothing sends without you.",
-    tech: ["Next.js 15", "TypeScript", "tRPC", "Prisma", "SQLite", "Bun", "OpenCode SDK", "Playwright", "Docker"],
+      "A creators-only platform that finds the local brands already paying UGC creators and the shortest path to each one. Built as a hackathon project and running live at creatorcircle.space. It maps 2,000+ independent food spots in Kingston and Toronto from OpenStreetMap, checks Instagram collabs, TikToks and paid-partnership flags to see who already works with creators, then crosses that with your TikTok followers to surface warm intros. Seven agents built on the OpenCode SDK write the brand plan, research each brand, rank intros, pick your best clips for a tailored portfolio and draft the pitch, and every pitch carries a tracked link so you know when a brand opened it. Intro ranking uses a rubric with three-pass majority consensus, and a multi-run eval suite measured it against the old ranker: Kendall's tau went from 0.78 to 0.85 and top-3 agreement from 50% to 100%. Ships as a Bun Docker image with a persistent SQLite volume behind a Cloudflare Tunnel.",
+    tech: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "tRPC",
+      "TanStack Query",
+      "NextAuth",
+      "Prisma",
+      "SQLite",
+      "Tailwind CSS",
+      "Bun",
+      "OpenCode SDK",
+      "Playwright",
+      "Docker",
+      "Cloudflare Tunnel",
+    ],
     link: "github.com/kayne-lee/hackai-queens",
+    live: "creatorcircle.space",
     image: "cc",
   },
   {

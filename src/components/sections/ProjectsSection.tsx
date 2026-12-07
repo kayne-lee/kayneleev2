@@ -20,9 +20,16 @@ export const ProjectsSection = () => (
         </div>
         <p className="mt-3">{project.description}</p>
         <p className="em mt-2">{project.tech.join(" · ")}</p>
-        <a href={`https://${project.link}`} target="_blank" rel="noreferrer" className="text-link mt-2">
-          View source →
-        </a>
+        <div className="mt-2 flex flex-wrap gap-x-5">
+          {project.live && (
+            <a href={`https://${project.live}`} target="_blank" rel="noreferrer" className="text-link">
+              Try it live →
+            </a>
+          )}
+          <a href={`https://${project.link}`} target="_blank" rel="noreferrer" className="text-link">
+            View source →
+          </a>
+        </div>
       </article>
     ))}
   </div>

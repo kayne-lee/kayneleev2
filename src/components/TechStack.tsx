@@ -1,4 +1,4 @@
-import { Atom, Cog, Database, Link, RefreshCw, Wind, Workflow, Zap } from "lucide-react";
+import { Atom, Cog, Croissant, Database, Link, Network, RefreshCw, Wind, Workflow, Zap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { iconUrl } from "@/assets/icons";
 
@@ -46,6 +46,8 @@ const categories: Category[] = [
       { name: "FastAPI", icon: "logos:fastapi-icon" },
       { name: "Django", icon: "logos:django-icon" },
       { name: "Node.js", icon: "logos:nodejs-icon" },
+      { name: "tRPC", fallback: Network },
+      { name: "Bun", fallback: Croissant },
     ],
   },
   {
@@ -54,6 +56,7 @@ const categories: Category[] = [
       { name: "PostgreSQL", icon: "logos:postgresql" },
       { name: "MongoDB", icon: "logos:mongodb-icon" },
       { name: "Supabase", fallback: Database },
+      { name: "Prisma", fallback: Database },
     ],
   },
   {

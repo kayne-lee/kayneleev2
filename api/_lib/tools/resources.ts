@@ -23,7 +23,7 @@ export function registerResourcesAndPrompts(server: McpServer) {
           {
             uri: uri.href,
             mimeType: "text/markdown",
-            text: `# ${p.title}\n\n**Stack:** ${p.tech.join(", ")}\n**Code:** https://${p.link}\n\n${p.description}`,
+            text: `# ${p.title}\n\n**Stack:** ${p.tech.join(", ")}\n**Code:** https://${p.link}${p.live ? `\n**Live:** https://${p.live}` : ""}\n\n${p.description}`,
           },
         ],
       }),
