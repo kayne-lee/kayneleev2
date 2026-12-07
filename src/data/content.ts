@@ -134,6 +134,16 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 5,
+    title: "Creator Circle: Turn Your Circle Into Brand Deals",
+    short: "Creator Circle",
+    description:
+      "A creators-only platform, live at creatorcircle.space, that finds the local brands already paying UGC creators and the shortest path to each one. It maps independent food spots from OpenStreetMap, checks Instagram collabs and TikToks to see who already works with creators, then matches your TikTok followers who have made content for those brands so you can ask for a warm intro. Seven agents handle the brand plan, brand research, intro ranking, clip picking and pitch writing, and every pitch carries a tracked link so you know when a brand opened it. Nothing sends without you.",
+    tech: ["Next.js 15", "TypeScript", "tRPC", "Prisma", "SQLite", "Bun", "OpenCode SDK", "Playwright", "Docker"],
+    link: "github.com/kayne-lee/hackai-queens",
+    image: "cc",
+  },
+  {
     id: 1,
     title: "Nucleus: The All-in-One Student Productivity Hub",
     short: "Nucleus",
