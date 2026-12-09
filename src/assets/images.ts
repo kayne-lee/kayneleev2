@@ -29,6 +29,7 @@ import cv from "./img/cv.png?w=360;720&format=webp&quality=82&as=picture";
 import cg from "./img/cg.png?w=360;720&format=webp&quality=82&as=picture";
 import nm from "./img/nm.png?w=360;720&format=webp&quality=82&as=picture";
 import cc from "./img/cc.png?w=360;720&format=webp&quality=82&as=picture";
+import offbeat from "./img/offbeat.webp?w=360;720&format=webp&quality=82&as=picture";
 
 // Extracurricular marks — 48px, 56px at sm.
 import QTMA from "./img/QTMA.png?w=56;112;168&format=webp&quality=85&as=picture";
@@ -66,6 +67,7 @@ export const IMAGES = {
   cg,
   nm,
   cc,
+  offbeat,
   QTMA,
   QMIND,
   ICONS,

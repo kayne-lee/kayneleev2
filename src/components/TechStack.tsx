@@ -1,4 +1,4 @@
-import { Atom, Cog, Croissant, Database, Link, Network, RefreshCw, Wind, Workflow, Zap } from "lucide-react";
+import { Atom, Cog, Croissant, Database, Link, Network, Plug, RefreshCw, Sparkles, Wind, Workflow, Zap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { iconUrl } from "@/assets/icons";
 
@@ -57,6 +57,7 @@ const categories: Category[] = [
       { name: "MongoDB", icon: "logos:mongodb-icon" },
       { name: "Supabase", fallback: Database },
       { name: "Prisma", fallback: Database },
+      { name: "SQLite", fallback: Database },
     ],
   },
   {
@@ -64,6 +65,8 @@ const categories: Category[] = [
     skills: [
       { name: "LangGraph", fallback: Workflow },
       { name: "LangChain", fallback: Link },
+      { name: "MCP", fallback: Plug },
+      { name: "Hugging Face", fallback: Sparkles },
       { name: "PyTorch", icon: "logos:pytorch-icon" },
     ],
   },

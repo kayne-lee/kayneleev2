@@ -171,6 +171,29 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 6,
+    title: "Offbeat: Local-First WHOOP 5.0 / MG Companion",
+    short: "Offbeat",
+    description:
+      "A local-first companion that lets you keep using your WHOOP 5.0 / MG strap after the membership ends — no account, no subscription, no cloud. Syncs directly over Bluetooth (CoreBluetooth via bleak) into a local SQLite database, persisting each chunk before acknowledging it so interrupted syncs never lose data. Computes sleep, HRV, resting HR, recovery, strain, VO₂ max, Offbeat Age, physiological stress, and OLS habit-impact regressions on-device, with a personal IRLS recovery model calibrated against imported WHOOP exports and rolling 28-day MAD anomaly detection. Ships a pure-Python 3×MLP + 4-state HMM sleep-stage classifier trained on PhysioNet polysomnography (68.7% accuracy, κ = 0.477, Macro-F1 = 0.617 in 31-subject LOSO CV), a local React + TypeScript dashboard, an MCP server for AI agents, and optional on-device Hugging Face summaries. Published to PyPI (offbeat) and npm (getoffbeat), with a live browser demo at getoffbeat.vercel.app.",
+    tech: [
+      "Python",
+      "Bluetooth LE (bleak)",
+      "SQLite",
+      "React",
+      "TypeScript",
+      "Vite",
+      "MCP",
+      "Hugging Face",
+      "PyTorch",
+      "scikit-learn",
+      "uv",
+    ],
+    link: "github.com/kayne-lee/offbeat",
+    live: "getoffbeat.vercel.app",
+    image: "offbeat",
+  },
+  {
     id: 5,
     title: "Creator Circle: Turn Your Circle Into Brand Deals",
     short: "Creator Circle",
