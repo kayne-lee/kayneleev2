@@ -13,11 +13,46 @@ export const identity = {
   /** The hero's second line. */
   previously: "Prev SWE @ Microsoft & IBM",
   links: [
-    { label: "kayne.lee2@outlook.com", short: "Email", href: "mailto:kayne.lee2@outlook.com" },
-    { label: "linkedin.com/in/kaynelee", short: "LinkedIn", href: "https://www.linkedin.com/in/kaynelee" },
-    { label: "github.com/kayne-lee", short: "GitHub", href: "https://github.com/kayne-lee" },
-    { label: "x.com/kayne_lee2", short: "X", href: "https://x.com/kayne_lee2" },
-    { label: "open.spotify.com/user/kaynelee9621", short: "Spotify", href: "https://open.spotify.com/user/kaynelee9621" },
+    {
+      label: "kayne.lee2@outlook.com",
+      short: "Email",
+      displayName: "Email",
+      prefix: "mailto:",
+      handle: "kayne.lee2@outlook.com",
+      href: "mailto:kayne.lee2@outlook.com",
+    },
+    {
+      label: "linkedin.com/in/kaynelee",
+      short: "LinkedIn",
+      displayName: "LinkedIn",
+      prefix: "linkedin.com/in/",
+      handle: "kaynelee",
+      href: "https://www.linkedin.com/in/kaynelee",
+    },
+    {
+      label: "x.com/kayne_lee2",
+      short: "X",
+      displayName: "X (Twitter)",
+      prefix: "x.com/",
+      handle: "kayne_lee2",
+      href: "https://x.com/kayne_lee2",
+    },
+    {
+      label: "github.com/kayne-lee",
+      short: "GitHub",
+      displayName: "GitHub",
+      prefix: "github.com/",
+      handle: "kayne-lee",
+      href: "https://github.com/kayne-lee",
+    },
+    {
+      label: "open.spotify.com/user/kaynelee9621",
+      short: "Spotify",
+      displayName: "Spotify",
+      prefix: "spotify.com/user/",
+      handle: "kaynelee9621",
+      href: "https://open.spotify.com/user/kaynelee9621",
+    },
   ],
 } as const;
 
