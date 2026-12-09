@@ -13,9 +13,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        /* SF on Apple devices; Inter elsewhere. */
-        display: ["-apple-system", "BlinkMacSystemFont", '"SF Pro Display"', "Inter", '"Helvetica Neue"', "Arial", "sans-serif"],
-        sans: ["-apple-system", "BlinkMacSystemFont", '"SF Pro Text"', "Inter", '"Helvetica Neue"', "Arial", "sans-serif"],
+        display: ['"DM Sans"', "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", "Helvetica", "Arial", "sans-serif"],
+        sans: ['"DM Sans"', "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", "Helvetica", "Arial", "sans-serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -59,6 +59,7 @@ export default {
         },
         paper: "hsl(var(--paper))",
         surface: "hsl(var(--surface))",
+        "surface-2": "hsl(var(--surface-2))",
         line: "hsl(var(--line))",
       },
       borderRadius: {

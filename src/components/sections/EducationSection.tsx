@@ -11,33 +11,37 @@ export const EducationSection = () => {
   const progress = Math.round(now);
 
   return (
-    <div>
-      <div>
-        <h3>{education.degree}</h3>
-        <p className="em">
-          {education.school} · {education.start} – {education.end}
+    <div className="border-t border-line pt-8">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <h3 className="text-[1.25rem] font-medium tracking-[-0.02em] text-ink">{education.degree}</h3>
+          <p className="mt-1 text-[0.96875rem] text-ink-2">{education.school}</p>
+        </div>
+        <p className="font-mono text-xs text-ink-3">
+          {education.start} – {education.end}
         </p>
       </div>
 
-      <div className="mt-6" role="img" aria-label={`${education.start} to ${education.end}, ${progress}% complete`}>
+      <div className="mt-6 max-w-xl" role="img" aria-label={`${education.start} to ${education.end}, ${progress}% complete`}>
         <div className="meter">
           <span style={{ width: `${now}%` }} />
         </div>
-        <p className="em mt-2">{progress}% complete</p>
+        <p className="mt-2 font-mono text-xs tabular-nums text-ink-3">{progress}% complete</p>
       </div>
 
-      <div className="mt-10 grid gap-10 sm:grid-cols-2">
+      <div className="mt-10 grid grid-cols-1 gap-10 border-t border-line pt-8 md:grid-cols-2">
         <section>
-          <h3>Coursework</h3>
-          <ul className="mt-2">
+          <h3 className="text-[1.0625rem] font-medium text-ink">Coursework</h3>
+          <ul className="mt-3 space-y-1.5 text-[0.95rem] text-ink-2">
             {education.coursework.map((course) => (
               <li key={course}>{course}</li>
             ))}
           </ul>
         </section>
+
         <section>
-          <h3>Honors &amp; awards</h3>
-          <ul className="mt-2 space-y-1">
+          <h3 className="text-[1.0625rem] font-medium text-ink">Honors &amp; awards</h3>
+          <ul className="mt-3 space-y-1.5 text-[0.95rem] text-ink-2">
             {education.honors.map((honor) => (
               <li key={honor}>{honor}</li>
             ))}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Contact } from "@/components/site/Contact";
+import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
 import { Section } from "@/components/site/Section";
 import { VIEWS, viewIndex, type SectionId } from "@/components/site/sections";
@@ -86,13 +87,16 @@ const Index = () => {
   }, [navigate]);
 
   return (
-    <main>
-      {VIEWS.map((view, index) => (
-        <div key={view.id} id={view.id}>
-          {renderView(index)}
-        </div>
-      ))}
-    </main>
+    <>
+      <Header />
+      <main>
+        {VIEWS.map((view, index) => (
+          <div key={view.id} id={view.id}>
+            {renderView(index)}
+          </div>
+        ))}
+      </main>
+    </>
   );
 };
 

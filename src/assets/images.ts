@@ -16,38 +16,38 @@
 // Hero portrait — 112px, 144px at sm.
 import headshot from "./img/headshot.jpg?w=144;288;432&format=webp&quality=80&as=picture";
 
-// Company logos — 48px, 56px at sm.
-import ms from "./img/ms.png?w=56;112;168&format=webp&quality=85&as=picture";
-import ibm from "./img/ibm.png?w=56;112;168&format=webp&quality=85&as=picture";
-import as from "./img/as.png?w=56;112;168&format=webp&quality=85&as=picture";
-import sp from "./img/sp.jpg?w=56;112;168&format=webp&quality=85&as=picture";
-import st from "./img/st.png?w=56;112;168&format=webp&quality=85&as=picture";
+// Company logos — 48px–52px framed tiles.
+import ms from "./img/ms.png?w=96;192&format=webp&quality=88&as=picture";
+import ibm from "./img/ibm.png?w=96;192&format=webp&quality=88&as=picture";
+import as from "./img/as.png?w=96;192&format=webp&quality=88&as=picture";
+import sp from "./img/sp.jpg?w=96;192&format=webp&quality=88&as=picture";
+import st from "./img/st.png?w=96;192&format=webp&quality=88&as=picture";
 
-// Project shots — up to ~360px wide inside their gradient frames.
-import nucleus from "./img/nucleus.png?w=360;720&format=webp&quality=82&as=picture";
-import cv from "./img/cv.png?w=360;720&format=webp&quality=82&as=picture";
-import cg from "./img/cg.png?w=360;720&format=webp&quality=82&as=picture";
-import nm from "./img/nm.png?w=360;720&format=webp&quality=82&as=picture";
-import cc from "./img/cc.png?w=360;720&format=webp&quality=82&as=picture";
-import offbeat from "./img/offbeat.webp?w=360;720&format=webp&quality=82&as=picture";
+// Project shots — large showcase cards (up to ~520px wide, 2x retina).
+import nucleus from "./img/nucleus.png?w=640;1120&format=webp&quality=84&as=picture";
+import cv from "./img/cv.png?w=640;1120&format=webp&quality=84&as=picture";
+import cg from "./img/cg.png?w=640;1120&format=webp&quality=84&as=picture";
+import nm from "./img/nm.png?w=640;1120&format=webp&quality=84&as=picture";
+import cc from "./img/cc.png?w=640;1120&format=webp&quality=84&as=picture";
+import offbeat from "./img/offbeat.webp?w=640;1120&format=webp&quality=84&as=picture";
 
-// Extracurricular marks — 48px, 56px at sm.
-import QTMA from "./img/QTMA.png?w=56;112;168&format=webp&quality=85&as=picture";
-import QMIND from "./img/QMIND.png?w=56;112;168&format=webp&quality=85&as=picture";
-import ICONS from "./img/ICONS.png?w=56;112;168&format=webp&quality=85&as=picture";
+// Extracurricular marks — 48px framed tiles.
+import QTMA from "./img/QTMA.png?w=96;192&format=webp&quality=88&as=picture";
+import QMIND from "./img/QMIND.png?w=96;192&format=webp&quality=88&as=picture";
+import ICONS from "./img/ICONS.png?w=96;192&format=webp&quality=88&as=picture";
 
-// Hobby photos — 4:5 cards up to ~260px wide, object-cover.
-import Football from "./img/Football.png?w=280;560;840&format=webp&quality=78&as=picture";
-import Hockey from "./img/Hockey.png?w=280;560;840&format=webp&quality=78&as=picture";
-import Skate from "./img/Skate.png?w=280;560;840&format=webp&quality=78&as=picture";
-import Shoe from "./img/Shoe.png?w=280;560;840&format=webp&quality=78&as=picture";
+// Hobby photos — 4:3 cards up to ~340px wide, object-cover.
+import Football from "./img/Football.png?w=400;800&format=webp&quality=80&as=picture";
+import Hockey from "./img/Hockey.png?w=400;800&format=webp&quality=80&as=picture";
+import Skate from "./img/Skate.png?w=400;800&format=webp&quality=80&as=picture";
+import Shoe from "./img/Shoe.png?w=400;800&format=webp&quality=80&as=picture";
 // Workout.png carries its rotation in EXIF, which the resize drops — so turn it here.
-import Workout from "./img/Workout.png?w=280;560;840&rotate=90&format=webp&quality=78&as=picture";
-import hiking from "./img/hiking.jpg?w=280;560;840&format=webp&quality=78&as=picture";
+import Workout from "./img/Workout.png?w=400;800&rotate=90&format=webp&quality=80&as=picture";
+import hiking from "./img/hiking.jpg?w=400;800&format=webp&quality=80&as=picture";
 
-// Book covers — 48x72.
-import ah from "./img/ah.jpg?w=72;144;216&format=webp&quality=80&as=picture";
-import aia from "./img/aia.jpg?w=72;144;216&format=webp&quality=80&as=picture";
+// Book covers — 56x84.
+import ah from "./img/ah.jpg?w=112;224&format=webp&quality=82&as=picture";
+import aia from "./img/aia.jpg?w=112;224&format=webp&quality=82&as=picture";
 
 /** What vite-imagetools returns for `as=picture`. */
 export type Picture = {

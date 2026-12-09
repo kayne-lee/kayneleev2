@@ -61,7 +61,7 @@ const categories: Category[] = [
     ],
   },
   {
-    title: "Agents",
+    title: "Agents & ML",
     skills: [
       { name: "LangGraph", fallback: Workflow },
       { name: "LangChain", fallback: Link },
@@ -82,30 +82,38 @@ const categories: Category[] = [
   },
 ];
 
-/** One tool: a tiny logo beside its name. */
+/** One tool row: crisp monochrome icon beside its name. */
 const TechItem = ({ skill }: { skill: Skill }) => {
   const Fallback = skill.fallback;
   return (
-    <li className="flex items-center gap-2">
-      <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center">
+    <li className="flex items-center gap-2.5 text-[0.95rem] text-ink-2">
+      <span className="flex h-4 w-4 shrink-0 items-center justify-center">
         {skill.icon ? (
-          <img src={iconUrl(skill.icon)} alt="" width={14} height={14} loading="lazy" decoding="async" className="logo h-3.5 w-3.5 object-contain" />
+          <img
+            src={iconUrl(skill.icon)}
+            alt=""
+            width={16}
+            height={16}
+            loading="lazy"
+            decoding="async"
+            className="logo h-4 w-4 object-contain"
+          />
         ) : Fallback ? (
           <Fallback className="h-3.5 w-3.5 text-ink-3" strokeWidth={1.75} aria-hidden />
         ) : null}
       </span>
-      {skill.name}
+      <span className="text-ink">{skill.name}</span>
     </li>
   );
 };
 
-/** Each group: a bold label over its tools, two columns of groups. */
+/** Three-column top-bordered grid of tool groups. */
 const TechStack = () => (
-  <div className="grid grid-cols-2 gap-x-10 gap-y-8 sm:grid-cols-3">
+  <div className="grid grid-cols-2 gap-x-10 gap-y-10 lg:grid-cols-3">
     {categories.map((category) => (
-      <section key={category.title}>
-        <h3>{category.title}</h3>
-        <ul className="mt-2 space-y-1">
+      <section key={category.title} className="border-t border-line pt-5">
+        <h3 className="text-[1.0625rem] font-medium tracking-[-0.01em] text-ink">{category.title}</h3>
+        <ul className="mt-4 space-y-2.5">
           {category.skills.map((skill) => (
             <TechItem key={skill.name} skill={skill} />
           ))}

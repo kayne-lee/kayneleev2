@@ -1,31 +1,45 @@
+import { ArrowUpRight } from "lucide-react";
 import { identity } from "@/data/portfolio";
 
-/** The last screen: one line and the three ways to reach me. */
+/** Grounded closing section with direct links. */
 export const Contact = () => (
-  <section
-    aria-labelledby="contact-title"
-    className="mx-auto flex min-h-[70svh] max-w-xl flex-col justify-center px-6 py-20"
-  >
-    <h2 id="contact-title">Get in touch</h2>
-    <p className="em">The fastest way to reach me is email.</p>
+  <footer aria-labelledby="contact-title" className="page-wrap mt-28 border-t border-line py-20 sm:mt-36 sm:py-24">
+    <h2
+      id="contact-title"
+      className="text-[1.875rem] font-normal leading-[1.12] tracking-[-0.03em] text-ink sm:text-[2.5rem]"
+    >
+      Get in touch
+    </h2>
+    <p className="mt-2.5 max-w-lg text-[1.0625rem] leading-[1.55] text-ink-3">
+      The fastest way to reach me is email.
+    </p>
 
-    <ul className="mt-6 flex flex-wrap gap-2">
-      {identity.links.map((link, index) => (
-        <li key={link.href}>
-          <a
-            href={link.href}
-            target={link.href.startsWith("http") ? "_blank" : undefined}
-            rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-            className={index === 0 ? "btn" : "btn btn-ghost"}
-          >
-            {link.short}
-          </a>
-        </li>
-      ))}
+    <ul className="mt-7 flex flex-wrap gap-3">
+      {identity.links.map((link, index) => {
+        const isExternal = link.href.startsWith("http");
+        return (
+          <li key={link.href}>
+            <a
+              href={link.href}
+              target={isExternal ? "_blank" : undefined}
+              rel={isExternal ? "noreferrer" : undefined}
+              className={index === 0 ? "btn" : "btn btn-ghost"}
+            >
+              {link.displayName}
+              <ArrowUpRight className="h-4 w-4 opacity-70" aria-hidden />
+            </a>
+          </li>
+        );
+      })}
     </ul>
 
-    <p className="em mt-20">
-      © {new Date().getFullYear()} {identity.name}
-    </p>
-  </section>
+    <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8 text-sm text-ink-3">
+      <span>
+        © {new Date().getFullYear()} {identity.name}
+      </span>
+      <a href="mailto:kayne.lee2@outlook.com" className="font-mono text-xs text-ink-2 hover:text-ink">
+        kayne.lee2@outlook.com
+      </a>
+    </div>
+  </footer>
 );

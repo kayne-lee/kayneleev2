@@ -1,38 +1,32 @@
-import type { ReactNode } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { Mark } from "@/components/site/Mark";
 import { current } from "@/data/portfolio";
 
-const Group = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section className="border-t border-line py-8 first:border-t-0 first:pt-0 last:pb-0">
-    <h3>{title}</h3>
-    <div className="mt-3">{children}</div>
-  </section>
-);
-
 export const NowSection = () => (
-  <div>
-    <Group title="Building">
-      <ul className="space-y-4">
+  <div className="grid grid-cols-1 gap-x-12 gap-y-12 md:grid-cols-2">
+    <section className="border-t border-line pt-6">
+      <h3 className="text-[1.0625rem] font-medium text-ink">Building</h3>
+      <ul className="mt-4 space-y-5">
         {current.projects.map((project) => (
           <li key={project.id}>
-            <strong>{project.title}</strong>
-            <p>{project.description}</p>
-            <p className="em">{project.tech.join(" · ")}</p>
+            <p className="font-medium text-ink">{project.title}</p>
+            <p className="mt-1 text-[0.95rem] leading-[1.6] text-ink-2">{project.description}</p>
+            <p className="mt-1.5 font-mono text-xs text-ink-3">{project.tech.join(" · ")}</p>
           </li>
         ))}
       </ul>
-    </Group>
+    </section>
 
-    <Group title="Reading">
-      <ul className="space-y-4">
+    <section className="border-t border-line pt-6">
+      <h3 className="text-[1.0625rem] font-medium text-ink">Reading</h3>
+      <ul className="mt-4 space-y-5">
         {current.books.map((book) => (
-          <li key={book.id} className="flex items-center gap-3">
-            <Mark image={book.image} cover sizes="24px" className="h-9 w-6 !rounded-sm" />
+          <li key={book.id} className="flex items-start gap-4">
+            <Mark image={book.image} alt={book.title} cover sizes="52px" className="h-[74px] w-[50px] !rounded-md" />
             <div className="min-w-0 flex-1">
-              <p>
-                <strong>{book.title}</strong> <em>by {book.author}</em>
-              </p>
-              <div className="mt-1.5 flex items-center gap-3">
+              <p className="font-medium leading-snug text-ink">{book.title}</p>
+              <p className="mt-0.5 text-sm text-ink-3">{book.author}</p>
+              <div className="mt-3 flex items-center gap-3">
                 <div
                   className="meter flex-1"
                   role="progressbar"
@@ -43,39 +37,53 @@ export const NowSection = () => (
                 >
                   <span style={{ width: `${book.progress}%` }} />
                 </div>
-                <em className="tabular-nums">{book.progress}%</em>
+                <span className="font-mono text-xs tabular-nums text-ink-3">{book.progress}%</span>
               </div>
             </div>
           </li>
         ))}
       </ul>
-    </Group>
+    </section>
 
-    <Group title="Training">
-      <dl>
+    <section className="border-t border-line pt-6">
+      <h3 className="text-[1.0625rem] font-medium text-ink">Training</h3>
+      <dl className="mt-4 divide-y divide-line">
         {current.gymProgress.map((stat) => (
-          <div key={stat.label} className="flex justify-between gap-6">
-            <dt className="em">{stat.label}</dt>
-            <dd className="text-right">{stat.value}</dd>
+          <div key={stat.label} className="flex flex-col gap-0.5 py-2.5 first:pt-0 last:pb-0 sm:flex-row sm:justify-between sm:gap-6">
+            <dt className="text-sm text-ink-3">{stat.label}</dt>
+            <dd className="text-[0.95rem] text-ink sm:text-right">{stat.value}</dd>
           </div>
         ))}
       </dl>
-    </Group>
+    </section>
 
-    <Group title="On repeat">
-      <ul>
+    <section className="border-t border-line pt-6">
+      <h3 className="text-[1.0625rem] font-medium text-ink">On repeat</h3>
+      <ul className="mt-4 divide-y divide-line">
         {current.music.map((song) => (
-          <li key={song.title}>
-            <a href={song.link} target="_blank" rel="noreferrer" className="hover:underline hover:underline-offset-4">
-              <strong>{song.title}</strong> <em>{song.artist}</em>
+          <li key={song.title} className="py-2.5 first:pt-0 last:pb-0">
+            <a
+              href={song.link}
+              target="_blank"
+              rel="noreferrer"
+              className="group flex items-center justify-between gap-3"
+            >
+              <div>
+                <p className="text-[0.95rem] font-medium text-ink group-hover:underline group-hover:underline-offset-4">
+                  {song.title}
+                </p>
+                <p className="text-sm text-ink-3">{song.artist}</p>
+              </div>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-ink-3 group-hover:text-ink" aria-hidden />
             </a>
           </li>
         ))}
       </ul>
-    </Group>
 
-    <Group title="Also on my mind">
-      <p className="em">{current.focusAreas.join(" · ")}</p>
-    </Group>
+      <div className="mt-6 border-t border-line pt-5">
+        <h3 className="text-[1.0625rem] font-medium text-ink">Also on my mind</h3>
+        <p className="mt-2 text-[0.95rem] text-ink-2">{current.focusAreas.join(" · ")}</p>
+      </div>
+    </section>
   </div>
 );

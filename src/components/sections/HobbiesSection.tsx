@@ -1,22 +1,33 @@
-import { Mark } from "@/components/site/Mark";
 import { alsoInto, hobbies } from "@/data/portfolio";
 
 export const HobbiesSection = () => (
   <>
-    <ul className="space-y-6">
+    <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {hobbies.map((hobby) => (
-        <li key={hobby.id} className="flex gap-4">
-          <Mark image={hobby.image} alt={hobby.title} cover sizes="48px" className="h-12 w-12" />
-          <div className="min-w-0 flex-1">
-            <h3>{hobby.title}</h3>
-            <p>{hobby.description}</p>
+        <li key={hobby.id} className="surface-card overflow-hidden">
+          <div className="aspect-[4/3] w-full overflow-hidden border-b border-line bg-surface-2">
+            <img
+              src={hobby.image.img.src}
+              srcSet={hobby.image.sources.webp}
+              sizes="(min-width: 1024px) 340px, (min-width: 640px) 46vw, 92vw"
+              width={hobby.image.img.w}
+              height={hobby.image.img.h}
+              alt={hobby.title}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div className="p-5">
+            <h3 className="text-[1.0625rem] font-medium text-ink">{hobby.title}</h3>
+            <p className="mt-1.5 text-[0.9375rem] leading-[1.55] text-ink-2">{hobby.description}</p>
           </div>
         </li>
       ))}
     </ul>
 
-    <p className="mt-10">
-      <strong>Also into</strong> <em>{alsoInto.join(" · ")}</em>
+    <p className="mt-8 border-t border-line pt-6 text-[0.95rem] text-ink-2">
+      <strong className="font-medium text-ink">Also into:</strong> {alsoInto.join(" · ")}
     </p>
   </>
 );

@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 import { SECTIONS, type SectionId } from "./sections";
 
 /**
- * One section: a bold title and an italic note, then its content, in one
- * column centred on the page with its text left-aligned. Fades up once as it scrolls into view.
+ * One section: clear display heading and a short note, inside the 1080px column.
+ * Fades up once as it scrolls into view.
  */
 export const Section = ({ id, children }: { id: SectionId; children: ReactNode }) => {
   const section = SECTIONS.find((entry) => entry.id === id)!;
@@ -14,6 +14,10 @@ export const Section = ({ id, children }: { id: SectionId; children: ReactNode }
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
+    if (node.getBoundingClientRect().top < window.innerHeight) {
+      setShown(true);
+      return;
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -21,7 +25,7 @@ export const Section = ({ id, children }: { id: SectionId; children: ReactNode }
           observer.disconnect();
         }
       },
-      { rootMargin: "0px 0px -10% 0px" },
+      { rootMargin: "0px 0px -8% 0px" },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -31,11 +35,16 @@ export const Section = ({ id, children }: { id: SectionId; children: ReactNode }
     <section
       ref={ref}
       aria-labelledby={`${id}-title`}
-      className={cn("reveal mx-auto w-full max-w-xl px-6 py-20", shown && "is-in")}
+      className={cn("reveal page-wrap pt-24 sm:pt-32", shown && "is-in")}
     >
-      <header>
-        <h2 id={`${id}-title`}>{section.title}</h2>
-        <p className="em">{section.note}</p>
+      <header className="max-w-2xl">
+        <h2
+          id={`${id}-title`}
+          className="text-[1.875rem] font-normal leading-[1.12] tracking-[-0.03em] text-ink sm:text-[2.5rem]"
+        >
+          {section.title}
+        </h2>
+        <p className="mt-2.5 text-[1.0625rem] leading-[1.55] text-ink-3">{section.note}</p>
       </header>
 
       <div className="mt-10">{children}</div>
