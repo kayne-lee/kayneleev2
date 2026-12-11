@@ -3,7 +3,7 @@ import { education } from "@/data/portfolio";
 const START = new Date(education.startYear, 8).getTime(); // September
 const END = new Date(education.endYear, 5).getTime(); // June
 
-/** Where a date falls along the degree, 0–100. */
+/** Where a date falls along the degree, 0 to 100. */
 const along = (time: number) => Math.min(100, Math.max(0, ((time - START) / (END - START)) * 100));
 
 export const EducationSection = () => {
@@ -18,7 +18,7 @@ export const EducationSection = () => {
           <p className="mt-1 text-[0.96875rem] text-ink-2">{education.school}</p>
         </div>
         <p className="font-mono text-xs text-ink-3">
-          {education.start} – {education.end}
+          {education.start} to {education.end}
         </p>
       </div>
 

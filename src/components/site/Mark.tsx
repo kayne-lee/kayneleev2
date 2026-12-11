@@ -10,7 +10,7 @@ interface MarkProps {
   cover?: boolean;
   /**
    * CSS width of the rendered box, e.g. "56px". Tells the browser which srcset
-   * candidate to pick — without it, it assumes 100vw and fetches the largest.
+   * candidate to pick, without it, it assumes 100vw and fetches the largest.
    */
   sizes: string;
 }

@@ -13,13 +13,13 @@ interface EntryProps {
   meta?: string;
   /** Prose form. Use this or `bullets`, not both. */
   body?: string;
-  /** Resume form — one achievement per line. */
+  /** Resume form, one achievement per line. */
   bullets?: string[];
   current?: boolean;
   children?: ReactNode;
 }
 
-/** One dated record — a job or an activity — with a prominent company mark and clean two-column rhythm. */
+/** One dated record, a job or an activity, with a prominent company mark and clean two-column rhythm. */
 export const Entry = ({ image, title, subtitle, location, meta, body, bullets, current, children }: EntryProps) => (
   <article className="grid grid-cols-1 gap-5 border-t border-line py-9 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-[270px_minmax(0,1fr)] md:gap-10">
     <div className="flex items-start gap-4">

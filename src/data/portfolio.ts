@@ -16,8 +16,11 @@ const withImage = <T extends { image: string }>(item: T): WithPicture<T> => ({
   image: IMAGES[item.image as ImageKey],
 });
 
+/** Projects in the compact list have no screenshot, so theirs is optional. */
+type ProjectWithPicture = Omit<content.Project, "image"> & { image?: Picture };
+
 export type Job = WithPicture<content.Job>;
-export type Project = WithPicture<content.Project>;
+export type Project = ProjectWithPicture;
 export type Hobby = WithPicture<content.Hobby>;
 export type Activity = WithPicture<content.Activity>;
 
@@ -26,7 +29,10 @@ export const education = content.education;
 export const alsoInto = content.alsoInto;
 
 export const experience: Job[] = content.experience.map(withImage);
-export const projects: Project[] = content.projects.map(withImage);
+export const projects: Project[] = content.projects.map((p) => ({
+  ...p,
+  image: p.image ? IMAGES[p.image as ImageKey] : undefined,
+}));
 export const hobbies: Hobby[] = content.hobbies.map(withImage);
 export const extracurriculars: Activity[] = content.extracurriculars.map(withImage);
 

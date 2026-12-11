@@ -66,7 +66,7 @@ export type Job = {
   location?: string;
   /** Prose form. Use this or `bullets`, not both. */
   description?: string;
-  /** Resume form — one achievement per line. */
+  /** Resume form, one achievement per line. */
   bullets?: string[];
   /** Key into IMAGES in src/assets/images.ts. */
   image: string;
@@ -78,7 +78,7 @@ export const experience: Job[] = [
     id: 1,
     title: "Software Engineer Intern",
     company: "Microsoft",
-    period: "May 2026 — August 2026",
+    period: "May 2026 to August 2026",
     shortPeriod: "2026",
     location: "Redmond, Washington",
     bullets: [
@@ -94,7 +94,7 @@ export const experience: Job[] = [
     id: 2,
     title: "Software Engineer Intern",
     company: "IBM",
-    period: "September 2025 — April 2026",
+    period: "September 2025 to April 2026",
     shortPeriod: "2025",
     description:
       "Engineered an enterprise agentic AI platform in Markham, ON using LangGraph, hybrid retrieval, and protocol-based tool routing to support 5,000+ internal users. Enabled the A2A protocol between specialized agents, allowing them to share context, delegate tasks, and coordinate multi-step workflows across enterprise systems. Built failure-mode detection, safe fallback routing, and latency tests for distributed agent workflows, reducing critical errors by 23% while improving reliability.",
@@ -104,7 +104,7 @@ export const experience: Job[] = [
     id: 3,
     title: "Founding Engineer",
     company: "AdvisorScore",
-    period: "March 2025 — December 2025",
+    period: "March 2025 to December 2025",
     shortPeriod: "2025",
     description:
       "Built a Qdrant-powered semantic retrieval layer to normalize and match messy holding names to canonical entities, improving downstream scoring accuracy for a financial commerce product. Developed risk and benchmark comparison logic that transforms raw data into decision-ready scores and insights. Automated AWS Lambda ingestion and scoring pipelines, cutting manual work by 60% while improving throughput.",
@@ -114,7 +114,7 @@ export const experience: Job[] = [
     id: 4,
     title: "Software Engineer Intern",
     company: "SafetyPower",
-    period: "May 2025 — August 2025",
+    period: "May 2025 to August 2025",
     shortPeriod: "2025",
     description:
       "Reduced project tracking time by half by launching a Django MVC system that supported more than one hundred and fifty active projects through Dockerized Linux deployments, creating a reliable and scalable foundation for operations. I also rolled out an internal LLM and RAG portal to over two hundred employees with curated indexing and access controls, which made finding the right information much faster and led to a major improvement in team decision making. This helped shorten knowledge lookup time by seventy percent and created smoother collaboration across different groups.",
@@ -124,7 +124,7 @@ export const experience: Job[] = [
     id: 5,
     title: "Software Engineer Intern",
     company: "STraffic America",
-    period: "May 2024 — August 2024",
+    period: "May 2024 to August 2024",
     shortPeriod: "2024",
     description:
       "Achieved a detection accuracy of ninety seven percent on over three hundred thousand images by training and calibrating YOLOv10X across San Francisco and Washington, D.C. camera feeds, enabling a ten million dollar revenue recovery pipeline. Iteration speed was accelerated through the orchestration of a complete vision ETL process covering ingestion, cleaning, normalization, annotation, and augmentation, which resulted in fully automated retraining workflows and faster model improvement cycles.",
@@ -151,22 +151,29 @@ export const education = {
   honors: [
     "Queen's University Excellence Scholarship",
     "OKBA Excellence Scholarship",
-    "Pitch Competition Winner — QTMA McKinsey Pitch Competition",
+    "Pitch Competition Winner, QTMA McKinsey Pitch Competition",
   ],
 };
 
 export type Project = {
   id: number;
   title: string;
-  /** Tile-length name — the full title is too long for a 1x1 tile. */
+  /** Tile-length name, the full title is too long for a 1x1 tile. */
   short: string;
   description: string;
   tech: string[];
   link: string;
   /** Live deployment, without the protocol, when the project is hosted. */
   live?: string;
-  /** Key into IMAGES in src/assets/images.ts. */
-  image: string;
+  /** Key into IMAGES in src/assets/images.ts. Featured projects need one. */
+  image?: string;
+  /**
+   * Featured projects get the full card with a screenshot. The rest show up
+   * in a compact "More projects" list under them, using `summary`.
+   */
+  featured?: boolean;
+  /** One line for the compact list. Needed when the project isn't featured. */
+  summary?: string;
 };
 
 export const projects: Project[] = [
@@ -175,7 +182,7 @@ export const projects: Project[] = [
     title: "Offbeat: Local-First WHOOP 5.0 / MG Companion",
     short: "Offbeat",
     description:
-      "A local-first companion that lets you keep using your WHOOP 5.0 / MG strap after the membership ends — no account, no subscription, no cloud. Syncs directly over Bluetooth (CoreBluetooth via bleak) into a local SQLite database, persisting each chunk before acknowledging it so interrupted syncs never lose data. Computes sleep, HRV, resting HR, recovery, strain, VO₂ max, Offbeat Age, physiological stress, and OLS habit-impact regressions on-device, with a personal IRLS recovery model calibrated against imported WHOOP exports and rolling 28-day MAD anomaly detection. Ships a pure-Python 3×MLP + 4-state HMM sleep-stage classifier trained on PhysioNet polysomnography (68.7% accuracy, κ = 0.477, Macro-F1 = 0.617 in 31-subject LOSO CV), a local React + TypeScript dashboard, an MCP server for AI agents, and optional on-device Hugging Face summaries. Published to PyPI (offbeat) and npm (getoffbeat), with a live browser demo at getoffbeat.vercel.app.",
+      "A local-first companion that lets you keep using your WHOOP 5.0 / MG strap after the membership ends. No account, no subscription, no cloud. Syncs directly over Bluetooth (CoreBluetooth via bleak) into a local SQLite database, persisting each chunk before acknowledging it so interrupted syncs never lose data. Computes sleep, HRV, resting HR, recovery, strain, VO₂ max, Offbeat Age, physiological stress, and OLS habit-impact regressions on-device, with a personal IRLS recovery model calibrated against imported WHOOP exports and rolling 28-day MAD anomaly detection. Ships a pure-Python 3×MLP + 4-state HMM sleep-stage classifier trained on PhysioNet polysomnography (68.7% accuracy, κ = 0.477, Macro-F1 = 0.617 in 31-subject LOSO CV), a local React + TypeScript dashboard, an MCP server for AI agents, and optional on-device Hugging Face summaries. Published to PyPI (offbeat) and npm (getoffbeat), with a live browser demo at getoffbeat.vercel.app.",
     tech: [
       "Python",
       "Bluetooth LE (bleak)",
@@ -192,6 +199,30 @@ export const projects: Project[] = [
     link: "github.com/kayne-lee/offbeat",
     live: "getoffbeat.vercel.app",
     image: "offbeat",
+    featured: true,
+  },
+  {
+    id: 9,
+    title: "Duet: A Coding Agent That Edits Alongside You",
+    short: "Duet",
+    description:
+      "A coding agent that joins your editor as a Yjs peer, so you can keep typing while it works. A model takes seconds to write a patch, and by the time it lands the file has changed. Duet anchors every line with a CRDT relative position before calling the model, then rebases each search-and-replace edit onto the live document, accepting only an unambiguous match. Any edit that would touch text you changed in the meantime is dropped and reported instead of overwriting you, and undo is scoped per actor, so Ctrl-Z never rolls back the agent's work or yours. The rule that nothing you type is lost is enforced by a conflict-replay suite and 200 seeded fuzz interleavings. Runs on Claude or a local model through Ollama, with a live in-browser demo of the rebase.",
+    tech: ["TypeScript", "Yjs", "CRDT", "CodeMirror", "WebSockets", "Claude API", "Ollama", "Vitest"],
+    link: "github.com/kayne-lee/duet",
+    live: "duet-nine-mu.vercel.app",
+    image: "duet",
+    featured: true,
+  },
+  {
+    id: 7,
+    title: "Year in Notes: A Wrapped-Style Recap for Obsidian",
+    short: "Year in Notes",
+    description:
+      "An Obsidian community plugin that turns your year of notes into playful, shareable cards: words written, your longest daily-note streak, the hour you write most, your top notes and tags, a few gentle roasts, and a note personality. It reads Obsidian's own vault index and runs entirely on your machine, with no network requests and no analytics. Exported images hide note titles by default, folders like Journal/ can be excluded from every stat, and the streak follows whatever date format your Daily Notes or Periodic Notes settings use. Cards export as PNGs or a single summary collage, and work on desktop and mobile.",
+    tech: ["TypeScript", "Obsidian API", "esbuild", "html-to-image", "Vitest", "Playwright"],
+    link: "github.com/kayne-lee/year-in-notes",
+    image: "yin",
+    featured: true,
   },
   {
     id: 5,
@@ -215,9 +246,48 @@ export const projects: Project[] = [
       "Docker",
       "Cloudflare Tunnel",
     ],
-    link: "github.com/kayne-lee/hackai-queens",
+    link: "github.com/kayne-lee/creator-circle",
     live: "creatorcircle.space",
     image: "cc",
+    featured: true,
+  },
+  {
+    id: 8,
+    title: "Proviso: Transactions for AI Agent Writes",
+    short: "Proviso",
+    description: "In progress. Holds every write an AI agent makes to Postgres, Stripe, email and SaaS APIs as one reviewable changeset, then commits or discards it as a unit.",
+    summary: "In progress. Holds every write an AI agent makes to Postgres, Stripe, email and SaaS APIs as one reviewable changeset, then commits or discards it as a unit.",
+    tech: ["TypeScript", "Postgres", "Neon", "MCP", "OpenAPI"],
+    link: "github.com/kayne-lee/proviso",
+    live: "useproviso.dev",
+  },
+  {
+    id: 11,
+    title: "Huddle: Multiplayer Workspace for Agent Tasks",
+    short: "Huddle",
+    description: "A team assigns a task, a Claude agent runs it, and everyone watches the run stream live, steers it mid-run and reviews the result together.",
+    summary: "A team assigns a task, a Claude agent runs it, and everyone watches the run stream live, steers it mid-run and reviews the result together.",
+    tech: ["Next.js", "tRPC", "Drizzle", "Postgres", "NextAuth"],
+    link: "github.com/kayne-lee/huddle",
+    live: "site-chi-mocha-49.vercel.app",
+  },
+  {
+    id: 10,
+    title: "Toolsmith: Self-Optimizing MCP Tool Surfaces",
+    short: "Toolsmith",
+    description: "A proxy that rewrites any MCP server's tool descriptions and schemas from usage data, and scores each change on a held-out task set.",
+    summary: "A proxy that rewrites any MCP server's tool descriptions and schemas from usage data, and scores each change on a held-out task set.",
+    tech: ["Python", "MCP", "Claude API"],
+    link: "github.com/kayne-lee/toolsmith",
+  },
+  {
+    id: 12,
+    title: "Reelearn: Code-Animated Learning Shorts",
+    short: "Reelearn",
+    description: "Narrated 9:16 explainer videos where each episode is one Python file, with 3D Manim visuals and word-synced captions.",
+    summary: "Narrated 9:16 explainer videos where each episode is one Python file, with 3D Manim visuals and word-synced captions.",
+    tech: ["Python", "Manim", "ElevenLabs"],
+    link: "github.com/kayne-lee/reelearn",
   },
   {
     id: 1,
@@ -228,6 +298,26 @@ export const projects: Project[] = [
     tech: ["React", "Spring Boot", "Java 17", "Node.js", "SMTP", "PostgreSQL", "Docker", "JWT"],
     link: "github.com/kayne-lee/nucleusapp",
     image: "nucleus",
+    summary:
+      "Syllabus parser, weekly task view and grade tracker for students. React, Spring Boot and Node, in Docker.",
+  },
+  {
+    id: 13,
+    title: "Autonomous PiCar",
+    short: "Autonomous PiCar",
+    description: "Self-driving PiCar-X with Dijkstra route planning, OpenCV lane detection and a YOLOv10 sign and object detector.",
+    summary: "Self-driving PiCar-X with Dijkstra route planning, OpenCV lane detection and a YOLOv10 sign and object detector.",
+    tech: ["Python", "OpenCV", "YOLOv10", "NetworkX", "Raspberry Pi"],
+    link: "github.com/kayne-lee/autonomous-picar",
+  },
+  {
+    id: 14,
+    title: "32-bit RISC CPU in Verilog",
+    short: "RISC CPU",
+    description: "A 32-bit RISC CPU for a Cyclone V FPGA, with a Booth multiplier, a divider and a hardwired control unit running 27 instructions.",
+    summary: "A 32-bit RISC CPU for a Cyclone V FPGA, with a Booth multiplier, a divider and a hardwired control unit running 27 instructions.",
+    tech: ["Verilog", "Quartus", "FPGA"],
+    link: "github.com/kayne-lee/verilog-risc-cpu",
   },
   {
     id: 2,
@@ -238,6 +328,8 @@ export const projects: Project[] = [
     tech: ["Python", "OpenCV", "MediaPipe"],
     link: "github.com/kayne-lee/Computer-Vision-Keyboard",
     image: "cv",
+    summary:
+      "Hands-free typing from webcam hand gestures, with predictive text. OpenCV and MediaPipe.",
   },
   {
     id: 3,
@@ -248,6 +340,8 @@ export const projects: Project[] = [
     tech: ["AWS", "Next.js", "S3", "Amazon Transcribe"],
     link: "github.com/kayne-lee/Caption-Creator",
     image: "cg",
+    summary:
+      "Upload a video and get styled, editable captions. Next.js, S3 and Amazon Transcribe.",
   },
   {
     id: 4,
@@ -258,6 +352,8 @@ export const projects: Project[] = [
     tech: ["Python", "LightGBM", "scikit-learn", "NumerAI"],
     link: "github.com/kayne-lee/numerAIModel",
     image: "nm",
+    summary:
+      "LightGBM model for the Numerai tournament that ranked Top 20 in North America over three months.",
   },
 ];
 
@@ -301,7 +397,7 @@ export const hobbies: Hobby[] = [
   },
 ];
 
-/** Interests without a photo — listed under the photo grid. */
+/** Interests without a photo, listed under the photo grid. */
 export const alsoInto = ["Running", "Piano", "Gundam builds", "Markets"];
 
 export type Activity = {
@@ -322,8 +418,8 @@ export const extracurriculars: Activity[] = [
     id: 1,
     title: "Director of Developers, Senior Software Developer",
     organization: "QTMA",
-    period: "March 2024 — May 2026",
-    shortPeriod: "2024 — 2026",
+    period: "March 2024 to May 2026",
+    shortPeriod: "2024 to 2026",
     description:
       "Led technical execution across 4 teams, mentoring 10+ engineers and driving architecture decisions. Standardized debugging, review, and delivery practices to improve consistency and overall quality across teams.",
     image: "QTMA",
@@ -332,8 +428,8 @@ export const extracurriculars: Activity[] = [
     id: 2,
     title: "Product Team",
     organization: "QMIND",
-    period: "2023 — 2024",
-    shortPeriod: "2023 — 2024",
+    period: "2023 to 2024",
+    shortPeriod: "2023 to 2024",
     description:
       "Engineered the QMIND.ca website. Implemented the front end using Next.js and backend system of Supabase to allow users to sign in with JWT authentication system and submit their projects for display on the website.",
     image: "QMIND",
@@ -342,8 +438,8 @@ export const extracurriculars: Activity[] = [
     id: 3,
     title: "iCon",
     organization: "iCons",
-    period: "2023 — 2025",
-    shortPeriod: "2023 — 2025",
+    period: "2023 to 2025",
+    shortPeriod: "2023 to 2025",
     description:
       "Operated after ILC administration hours to keep the facility open to students, promote a positive studying and learning atmosphere, and act as a resource to undergraduate students for academic courses.",
     image: "ICONS",
