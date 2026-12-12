@@ -108,3 +108,6 @@ export const useScrollIn = (ref: RefObject<HTMLElement>, from = 0.95, to = 0.55)
 
   return progress;
 };
+
+/** Ease out so scroll-linked motion settles instead of stopping dead. */
+export const settle = (p: number) => 1 - (1 - p) ** 3;

@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { Atom, Cog, Croissant, Database, Link, Network, Plug, RefreshCw, Sparkles, Wind, Workflow, Zap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { iconUrl } from "@/assets/icons";
-import { useScrollIn } from "@/hooks/use-scroll";
+import { settle, useScrollIn } from "@/hooks/use-scroll";
 
 type Skill = {
   name: string;
@@ -84,76 +84,71 @@ const categories: Category[] = [
   },
 ];
 
-/** Ease out so scroll-linked motion settles instead of stopping dead. */
-const settle = (p: number) => 1 - (1 - p) ** 3;
-
-/** A tool set as type: its logo at cap height beside its name. */
-const TechItem = ({ skill, last }: { skill: Skill; last: boolean }) => {
+const SkillIcon = ({ skill, className }: { skill: Skill; className: string }) => {
   const Fallback = skill.fallback;
+  return skill.icon ? (
+    <img src={iconUrl(skill.icon)} alt="" width={64} height={64} loading="lazy" decoding="async" className={`logo object-contain ${className}`} />
+  ) : Fallback ? (
+    <Fallback className={`text-ink-2 ${className}`} strokeWidth={1.75} aria-hidden />
+  ) : null;
+};
+
+/* The stack as a periodic table. Each tool is an element: a big two letter symbol,
+   a number, and its name, grouped in rows by category. */
+const SYMBOLS: Record<string, string> = {
+  TypeScript: "Ts", JavaScript: "Js", "C++": "C++", "C#": "C#", Java: "Jv", SQL: "Sq",
+  "Next.js": "Nx", "Tailwind CSS": "Tw", Redux: "Rx", FastAPI: "Fa", "Node.js": "No", tRPC: "Tr",
+  PostgreSQL: "Pg", MongoDB: "Mg", Supabase: "Sb", SQLite: "Sl", LangGraph: "Lg", LangChain: "Lc",
+  MCP: "Mc", "Hugging Face": "Hf", PyTorch: "Pt", AWS: "Aw", Azure: "Az", Kubernetes: "K8", "CI/CD": "Ci",
+};
+const symbol = (name: string) => SYMBOLS[name] ?? name.slice(0, 2);
+
+const Element = ({ skill, n, step }: { skill: Skill; n: number; step: number }) => {
+  const ref = useRef<HTMLLIElement>(null);
+  const shift = (step % 8) * 0.02;
+  const e = settle(useScrollIn(ref, 1 + shift, 0.75 + shift));
   return (
-    <li className="inline">
-      <span className="inline-flex items-baseline gap-[0.28em] whitespace-nowrap">
-        <span className="inline-flex h-[0.72em] w-[0.72em] translate-y-[0.04em] items-center justify-center self-center">
-          {skill.icon ? (
-            <img
-              src={iconUrl(skill.icon)}
-              alt=""
-              width={32}
-              height={32}
-              loading="lazy"
-              decoding="async"
-              className="logo h-full w-full object-contain"
-            />
-          ) : Fallback ? (
-            <Fallback className="h-full w-full text-ink-3" strokeWidth={2} aria-hidden />
-          ) : null}
-        </span>
-        {skill.name}
+    <li
+      ref={ref}
+      className="relative flex aspect-[4/5] flex-col justify-between rounded-xl border border-line bg-surface p-2.5 sm:p-3"
+      style={{ transform: `translateY(${(1 - e) * 36}px)`, opacity: 0.15 + 0.85 * e }}
+    >
+      <div className="flex items-start justify-between">
+        <span className="text-[0.75rem] font-semibold tabular-nums text-[hsl(var(--gold))]">{n}</span>
+        <SkillIcon skill={skill} className="h-4 w-4 opacity-80" />
+      </div>
+      <span
+        className="font-wide text-[clamp(1.75rem,3.4vw,2.75rem)] font-extrabold leading-none tracking-[-0.04em] text-ink"
+        style={{ fontVariationSettings: `"wdth" ${70 + 40 * e}` }}
+      >
+        {symbol(skill.name)}
       </span>
-      {!last && (
-        <span className="px-[0.3em] font-normal text-ink-3" aria-hidden>
-          /
-        </span>
-      )}
+      <span className="truncate text-[0.75rem] text-ink-2 sm:text-[0.8125rem]">{skill.name}</span>
     </li>
   );
 };
 
 /**
- * One group as a band: its name and count on the left, its tools set as one
- * run of large Archivo on the right. As the band scrolls up the tools stretch
- * from condensed to full width, the same motion as the hero name.
+ * Groups run as rows of elements, numbered straight through like a real table.
+ * As each tile scrolls in it rises and its symbol stretches out on the width
+ * axis, the same motion as the hero name.
  */
-const Band = ({ category }: { category: Category }) => {
-  const ref = useRef<HTMLElement>(null);
-  const e = settle(useScrollIn(ref, 1, 0.6));
+const Periodic = () => {
+  let n = 0;
   return (
-    <section
-      ref={ref}
-      className="grid grid-cols-1 gap-3 border-t border-line py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] md:gap-10 md:py-9"
-    >
-      <div className="flex items-baseline gap-3 md:block">
-        <h3 className="type-heading text-[1.125rem]">{category.title}</h3>
-        <p className="text-[0.9375rem] tabular-nums text-ink-3 md:mt-1">{category.skills.length} tools</p>
-      </div>
-      <ul
-        className="font-wide text-[clamp(1.625rem,3.4vw,2.75rem)] font-bold leading-[1.2] tracking-[-0.025em] text-ink"
-        style={{ fontVariationSettings: `"wdth" ${66 + 34 * e}`, opacity: 0.3 + 0.7 * e }}
-      >
-        {category.skills.map((skill, i) => (
-          <TechItem key={skill.name} skill={skill} last={i === category.skills.length - 1} />
-        ))}
-      </ul>
-    </section>
+    <div className="space-y-7">
+      {categories.map((category) => (
+        <section key={category.title} className="grid grid-cols-1 gap-3 md:grid-cols-[140px_minmax(0,1fr)] md:items-start md:gap-6">
+          <h3 className="type-heading text-[1rem] text-ink-2 md:pt-2">{category.title}</h3>
+          <ul className="grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-8">
+            {category.skills.map((skill, i) => (
+              <Element key={skill.name} skill={skill} n={++n} step={i} />
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   );
 };
 
-const TechStack = () => (
-  <div className="border-b border-line">
-    {categories.map((category) => (
-      <Band key={category.title} category={category} />
-    ))}
-  </div>
-);
-
-export default TechStack;
+export default Periodic;

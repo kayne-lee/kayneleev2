@@ -1,10 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 import { Mark } from "@/components/site/Mark";
+import { Rise } from "@/components/site/Rise";
 import { current } from "@/data/portfolio";
 
 export const NowSection = () => (
   <div className="grid grid-cols-1 gap-x-12 gap-y-12 md:grid-cols-2">
-    <section className="border-t border-line pt-6">
+    <Rise as="section" step={0} className="border-t border-line pt-6">
       <h3 className="type-heading text-[1.125rem]">Building</h3>
       <ul className="mt-4 space-y-5">
         {current.projects.map((project) => (
@@ -15,9 +16,9 @@ export const NowSection = () => (
           </li>
         ))}
       </ul>
-    </section>
+    </Rise>
 
-    <section className="border-t border-line pt-6">
+    <Rise as="section" step={1} className="border-t border-line pt-6">
       <h3 className="type-heading text-[1.125rem]">Reading</h3>
       <ul className="mt-4 space-y-5">
         {current.books.map((book) => (
@@ -43,9 +44,9 @@ export const NowSection = () => (
           </li>
         ))}
       </ul>
-    </section>
+    </Rise>
 
-    <section className="border-t border-line pt-6">
+    <Rise as="section" step={0} className="border-t border-line pt-6">
       <h3 className="type-heading text-[1.125rem]">Training</h3>
       <dl className="mt-4 divide-y divide-line">
         {current.gymProgress.map((stat) => (
@@ -55,9 +56,9 @@ export const NowSection = () => (
           </div>
         ))}
       </dl>
-    </section>
+    </Rise>
 
-    <section className="border-t border-line pt-6">
+    <Rise as="section" step={1} className="border-t border-line pt-6">
       <h3 className="type-heading text-[1.125rem]">On repeat</h3>
       <ul className="mt-4 divide-y divide-line">
         {current.music.map((song) => (
@@ -84,6 +85,6 @@ export const NowSection = () => (
         <h3 className="type-heading text-[1.125rem]">Also on my mind</h3>
         <p className="mt-2 text-[0.95rem] text-ink-2">{current.focusAreas.join(" · ")}</p>
       </div>
-    </section>
+    </Rise>
   </div>
 );

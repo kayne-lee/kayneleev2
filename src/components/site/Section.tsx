@@ -1,15 +1,19 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { settle, useScrollIn } from "@/hooks/use-scroll";
 import { SECTIONS, type SectionId } from "./sections";
 
 /**
  * One section: clear display heading and a short note, inside the 1080px column.
- * Fades up once as it scrolls into view.
+ * Fades up once as it scrolls into view, and the title stretches from
+ * condensed to wide on Archivo's width axis as it rises, like the hero name.
  */
 export const Section = ({ id, children }: { id: SectionId; children: ReactNode }) => {
   const section = SECTIONS.find((entry) => entry.id === id)!;
   const ref = useRef<HTMLElement>(null);
   const [shown, setShown] = useState(false);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const stretch = settle(useScrollIn(titleRef, 1, 0.6));
 
   useEffect(() => {
     const node = ref.current;
@@ -40,7 +44,9 @@ export const Section = ({ id, children }: { id: SectionId; children: ReactNode }
       <header className="max-w-2xl">
         <h2
           id={`${id}-title`}
+          ref={titleRef}
           className="type-display text-[2.5rem] sm:text-[3.5rem]"
+          style={{ fontVariationSettings: `"wdth" ${70 + 42 * stretch}` }}
         >
           {section.title}
         </h2>

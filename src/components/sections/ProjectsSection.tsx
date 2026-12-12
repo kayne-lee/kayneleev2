@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { useScrollIn } from "@/hooks/use-scroll";
+import { settle, useScrollIn } from "@/hooks/use-scroll";
 import { projects, type Project } from "@/data/portfolio";
 
 type Featured = Project & { image: NonNullable<Project["image"]> };
@@ -12,8 +12,6 @@ const more = projects.filter((p) => !p.featured);
 
 const href = (path: string) => `https://${path}`;
 
-/** Ease out so scroll-linked motion settles instead of stopping dead. */
-const settle = (p: number) => 1 - (1 - p) ** 3;
 
 const Links = ({ project }: { project: Project }) => (
   <div className="flex flex-wrap items-center gap-5">
