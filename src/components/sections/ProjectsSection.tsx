@@ -52,7 +52,7 @@ const FeaturedCard = ({ project, lead }: { project: Featured; lead: boolean }) =
         alt={`Screenshot of ${project.short}`}
         loading="lazy"
         decoding="async"
-        className={`h-full w-full ${lead ? "object-contain object-center" : "object-cover object-top"}`}
+        className={`h-full w-full object-cover ${lead ? "object-center" : "object-top"}`}
       />
     </a>
 
