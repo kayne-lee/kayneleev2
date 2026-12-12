@@ -1,6 +1,8 @@
+import { useRef } from "react";
 import { Atom, Cog, Croissant, Database, Link, Network, Plug, RefreshCw, Sparkles, Wind, Workflow, Zap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { iconUrl } from "@/assets/icons";
+import { useScrollIn } from "@/hooks/use-scroll";
 
 type Skill = {
   name: string;
@@ -82,43 +84,74 @@ const categories: Category[] = [
   },
 ];
 
-/** One tool row: crisp monochrome icon beside its name. */
-const TechItem = ({ skill }: { skill: Skill }) => {
+/** Ease out so scroll-linked motion settles instead of stopping dead. */
+const settle = (p: number) => 1 - (1 - p) ** 3;
+
+/** A tool set as type: its logo at cap height beside its name. */
+const TechItem = ({ skill, last }: { skill: Skill; last: boolean }) => {
   const Fallback = skill.fallback;
   return (
-    <li className="flex items-center gap-2.5 text-[0.95rem] text-ink-2">
-      <span className="flex h-4 w-4 shrink-0 items-center justify-center">
-        {skill.icon ? (
-          <img
-            src={iconUrl(skill.icon)}
-            alt=""
-            width={16}
-            height={16}
-            loading="lazy"
-            decoding="async"
-            className="logo h-4 w-4 object-contain"
-          />
-        ) : Fallback ? (
-          <Fallback className="h-3.5 w-3.5 text-ink-3" strokeWidth={1.75} aria-hidden />
-        ) : null}
+    <li className="inline">
+      <span className="inline-flex items-baseline gap-[0.28em] whitespace-nowrap">
+        <span className="inline-flex h-[0.72em] w-[0.72em] translate-y-[0.04em] items-center justify-center self-center">
+          {skill.icon ? (
+            <img
+              src={iconUrl(skill.icon)}
+              alt=""
+              width={32}
+              height={32}
+              loading="lazy"
+              decoding="async"
+              className="logo h-full w-full object-contain"
+            />
+          ) : Fallback ? (
+            <Fallback className="h-full w-full text-ink-3" strokeWidth={2} aria-hidden />
+          ) : null}
+        </span>
+        {skill.name}
       </span>
-      <span className="text-ink">{skill.name}</span>
+      {!last && (
+        <span className="px-[0.3em] font-normal text-ink-3" aria-hidden>
+          /
+        </span>
+      )}
     </li>
   );
 };
 
-/** Three-column top-bordered grid of tool groups. */
-const TechStack = () => (
-  <div className="grid grid-cols-2 gap-x-10 gap-y-10 lg:grid-cols-3">
-    {categories.map((category) => (
-      <section key={category.title} className="border-t border-line pt-5">
+/**
+ * One group as a band: its name and count on the left, its tools set as one
+ * run of large Archivo on the right. As the band scrolls up the tools stretch
+ * from condensed to full width, the same motion as the hero name.
+ */
+const Band = ({ category }: { category: Category }) => {
+  const ref = useRef<HTMLElement>(null);
+  const e = settle(useScrollIn(ref, 1, 0.6));
+  return (
+    <section
+      ref={ref}
+      className="grid grid-cols-1 gap-3 border-t border-line py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] md:gap-10 md:py-9"
+    >
+      <div className="flex items-baseline gap-3 md:block">
         <h3 className="type-heading text-[1.125rem]">{category.title}</h3>
-        <ul className="mt-4 space-y-2.5">
-          {category.skills.map((skill) => (
-            <TechItem key={skill.name} skill={skill} />
-          ))}
-        </ul>
-      </section>
+        <p className="text-[0.9375rem] tabular-nums text-ink-3 md:mt-1">{category.skills.length} tools</p>
+      </div>
+      <ul
+        className="font-wide text-[clamp(1.625rem,3.4vw,2.75rem)] font-bold leading-[1.2] tracking-[-0.025em] text-ink"
+        style={{ fontVariationSettings: `"wdth" ${66 + 34 * e}`, opacity: 0.3 + 0.7 * e }}
+      >
+        {category.skills.map((skill, i) => (
+          <TechItem key={skill.name} skill={skill} last={i === category.skills.length - 1} />
+        ))}
+      </ul>
+    </section>
+  );
+};
+
+const TechStack = () => (
+  <div className="border-b border-line">
+    {categories.map((category) => (
+      <Band key={category.title} category={category} />
     ))}
   </div>
 );
