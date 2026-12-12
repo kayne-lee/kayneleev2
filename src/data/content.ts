@@ -364,7 +364,7 @@ export const hobbies: Hobby[] = [
   {
     id: 2,
     title: "Hockey",
-    description: "Kincardine Minor Hockey Team & Guelph Gryphons Hockey Team",
+    description: "Guelph Gryphons AAA and Kincardine Minor Hockey.",
     image: "Hockey",
   },
   {
@@ -398,7 +398,7 @@ export const hobbies: Hobby[] = [
 ];
 
 /** Interests without a photo, listed under the photo grid. */
-export const alsoInto = ["Running", "Piano", "Gundam builds", "Markets"];
+export const alsoInto = ["Running", "Piano", "Gundam builds", "Markets", "Brawl Stars (top 100 in Canada)"];
 
 export type Activity = {
   id: number;
