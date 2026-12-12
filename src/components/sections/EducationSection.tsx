@@ -14,7 +14,7 @@ export const EducationSection = () => {
     <div className="border-t border-line pt-8">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <h3 className="text-[1.25rem] font-medium tracking-[-0.02em] text-ink">{education.degree}</h3>
+          <h3 className="type-heading text-[1.5rem]">{education.degree}</h3>
           <p className="mt-1 text-[0.96875rem] text-ink-2">{education.school}</p>
         </div>
         <p className="font-mono text-xs text-ink-3">
@@ -31,7 +31,7 @@ export const EducationSection = () => {
 
       <div className="mt-10 grid grid-cols-1 gap-10 border-t border-line pt-8 md:grid-cols-2">
         <section>
-          <h3 className="text-[1.0625rem] font-medium text-ink">Coursework</h3>
+          <h3 className="type-heading text-[1.125rem]">Coursework</h3>
           <ul className="mt-3 space-y-1.5 text-[0.95rem] text-ink-2">
             {education.coursework.map((course) => (
               <li key={course}>{course}</li>
@@ -40,7 +40,7 @@ export const EducationSection = () => {
         </section>
 
         <section>
-          <h3 className="text-[1.0625rem] font-medium text-ink">Honors &amp; awards</h3>
+          <h3 className="type-heading text-[1.125rem]">Honors &amp; awards</h3>
           <ul className="mt-3 space-y-1.5 text-[0.95rem] text-ink-2">
             {education.honors.map((honor) => (
               <li key={honor}>{honor}</li>

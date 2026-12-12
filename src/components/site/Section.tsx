@@ -40,11 +40,11 @@ export const Section = ({ id, children }: { id: SectionId; children: ReactNode }
       <header className="max-w-2xl">
         <h2
           id={`${id}-title`}
-          className="text-[1.875rem] font-normal leading-[1.12] tracking-[-0.03em] text-ink sm:text-[2.5rem]"
+          className="type-display text-[2.5rem] sm:text-[3.5rem]"
         >
           {section.title}
         </h2>
-        <p className="mt-2.5 text-[1.0625rem] leading-[1.55] text-ink-3">{section.note}</p>
+        <p className="mt-3.5 text-[1.0625rem] leading-[1.55] text-ink-3">{section.note}</p>
       </header>
 
       <div className="mt-10">{children}</div>

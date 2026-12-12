@@ -6,11 +6,11 @@ export const Contact = () => (
   <footer aria-labelledby="contact-title" className="page-wrap mt-28 border-t border-line py-20 sm:mt-36 sm:py-24">
     <h2
       id="contact-title"
-      className="text-[1.875rem] font-normal leading-[1.12] tracking-[-0.03em] text-ink sm:text-[2.5rem]"
+      className="type-display text-[2.5rem] sm:text-[3.5rem]"
     >
       Get in touch
     </h2>
-    <p className="mt-2.5 max-w-lg text-[1.0625rem] leading-[1.55] text-ink-3">
+    <p className="mt-3.5 max-w-lg text-[1.0625rem] leading-[1.55] text-ink-3">
       The fastest way to reach me is email.
     </p>
 

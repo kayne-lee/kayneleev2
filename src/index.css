@@ -43,6 +43,8 @@
     --radius: 0.875rem;
 
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    /* Queen's gold. Only marks progress: never text, never decoration. */
+    --gold: 42 96% 52%;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -231,7 +233,7 @@
     position: absolute;
     inset: 0 auto 0 0;
     border-radius: 99px;
-    background: hsl(var(--ink-1));
+    background: hsl(var(--gold));
   }
 
   /* Fade up as a section scrolls into view (Section.tsx adds .is-in). */
@@ -261,6 +263,65 @@
     }
     to {
       opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer components {
+  /* The site's two heading styles, both on Archivo's width axis, so every
+     heading reads as part of the hero name's family. */
+  .type-display {
+    font-family: "Archivo", "DM Sans", sans-serif;
+    font-weight: 800;
+    font-variation-settings: "wdth" 112;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    color: hsl(var(--ink-1));
+  }
+
+  .type-heading {
+    font-family: "Archivo", "DM Sans", sans-serif;
+    font-weight: 700;
+    font-variation-settings: "wdth" 106;
+    letter-spacing: -0.02em;
+    color: hsl(var(--ink-1));
+  }
+
+  /* Hero name: each letter stretches from condensed to wide once on load. */
+  .stretch-in {
+    display: inline-block;
+    animation: stretch-in 1.1s var(--ease-out) backwards;
+    animation-delay: var(--rise-delay, 0ms);
+  }
+
+  /* Experience stage: each new company wipes up into place. */
+  .stage-swap {
+    animation: stage-swap 0.6s var(--ease-out) both;
+  }
+
+  @keyframes stage-swap {
+    from {
+      opacity: 0;
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(0.75rem);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0 0 -10% 0);
+      transform: none;
+    }
+  }
+
+  @keyframes stretch-in {
+    from {
+      opacity: 0;
+      font-variation-settings: "wdth" 62;
+      transform: translateY(0.18em);
+    }
+    to {
+      opacity: 1;
+      font-variation-settings: "wdth" 125;
       transform: none;
     }
   }

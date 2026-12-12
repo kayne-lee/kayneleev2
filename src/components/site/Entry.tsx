@@ -21,18 +21,18 @@ interface EntryProps {
 
 /** One dated record, a job or an activity, with a prominent company mark and clean two-column rhythm. */
 export const Entry = ({ image, title, subtitle, location, meta, body, bullets, current, children }: EntryProps) => (
-  <article className="grid grid-cols-1 gap-5 border-t border-line py-9 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-[270px_minmax(0,1fr)] md:gap-10">
+  <article className="grid grid-cols-1 gap-5 border-t border-line py-9 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-[300px_minmax(0,1fr)] md:gap-10">
     <div className="flex items-start gap-4">
       {image && (
         <Mark
           image={image}
           alt={subtitle ?? title}
-          sizes="52px"
-          className="h-[52px] w-[52px] shrink-0"
+          sizes="(min-width: 768px) 72px, 64px"
+          className="h-16 w-16 shrink-0 rounded-2xl md:h-[72px] md:w-[72px]"
         />
       )}
       <div className="min-w-0">
-        <h3 className="text-[1.125rem] font-medium leading-snug tracking-[-0.015em] text-ink">
+        <h3 className="type-heading text-[1.25rem] leading-snug">
           {subtitle ?? title}
         </h3>
         {meta && <p className="mt-1 font-mono text-xs text-ink-3">{meta}</p>}

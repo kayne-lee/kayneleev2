@@ -112,7 +112,7 @@ const TechStack = () => (
   <div className="grid grid-cols-2 gap-x-10 gap-y-10 lg:grid-cols-3">
     {categories.map((category) => (
       <section key={category.title} className="border-t border-line pt-5">
-        <h3 className="text-[1.0625rem] font-medium tracking-[-0.01em] text-ink">{category.title}</h3>
+        <h3 className="type-heading text-[1.125rem]">{category.title}</h3>
         <ul className="mt-4 space-y-2.5">
           {category.skills.map((skill) => (
             <TechItem key={skill.name} skill={skill} />

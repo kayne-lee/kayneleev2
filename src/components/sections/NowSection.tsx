@@ -5,7 +5,7 @@ import { current } from "@/data/portfolio";
 export const NowSection = () => (
   <div className="grid grid-cols-1 gap-x-12 gap-y-12 md:grid-cols-2">
     <section className="border-t border-line pt-6">
-      <h3 className="text-[1.0625rem] font-medium text-ink">Building</h3>
+      <h3 className="type-heading text-[1.125rem]">Building</h3>
       <ul className="mt-4 space-y-5">
         {current.projects.map((project) => (
           <li key={project.id}>
@@ -18,7 +18,7 @@ export const NowSection = () => (
     </section>
 
     <section className="border-t border-line pt-6">
-      <h3 className="text-[1.0625rem] font-medium text-ink">Reading</h3>
+      <h3 className="type-heading text-[1.125rem]">Reading</h3>
       <ul className="mt-4 space-y-5">
         {current.books.map((book) => (
           <li key={book.id} className="flex items-start gap-4">
@@ -46,7 +46,7 @@ export const NowSection = () => (
     </section>
 
     <section className="border-t border-line pt-6">
-      <h3 className="text-[1.0625rem] font-medium text-ink">Training</h3>
+      <h3 className="type-heading text-[1.125rem]">Training</h3>
       <dl className="mt-4 divide-y divide-line">
         {current.gymProgress.map((stat) => (
           <div key={stat.label} className="flex flex-col gap-0.5 py-2.5 first:pt-0 last:pb-0 sm:flex-row sm:justify-between sm:gap-6">
@@ -58,7 +58,7 @@ export const NowSection = () => (
     </section>
 
     <section className="border-t border-line pt-6">
-      <h3 className="text-[1.0625rem] font-medium text-ink">On repeat</h3>
+      <h3 className="type-heading text-[1.125rem]">On repeat</h3>
       <ul className="mt-4 divide-y divide-line">
         {current.music.map((song) => (
           <li key={song.title} className="py-2.5 first:pt-0 last:pb-0">
@@ -81,7 +81,7 @@ export const NowSection = () => (
       </ul>
 
       <div className="mt-6 border-t border-line pt-5">
-        <h3 className="text-[1.0625rem] font-medium text-ink">Also on my mind</h3>
+        <h3 className="type-heading text-[1.125rem]">Also on my mind</h3>
         <p className="mt-2 text-[0.95rem] text-ink-2">{current.focusAreas.join(" · ")}</p>
       </div>
     </section>

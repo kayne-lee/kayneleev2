@@ -57,7 +57,7 @@ const FeaturedCard = ({ project, lead }: { project: Featured; lead: boolean }) =
     </a>
 
     <div className="flex flex-1 flex-col p-6">
-      <h3 className="text-[1.1875rem] font-medium leading-[1.3] tracking-[-0.015em] text-ink">{project.title}</h3>
+      <h3 className="type-heading text-[1.3125rem] leading-[1.2]">{project.title}</h3>
       <p className="mt-3 text-[0.95rem] leading-[1.6] text-ink-2">{project.description}</p>
       <p className="mt-4 font-mono text-[0.78125rem] leading-[1.6] text-ink-3">{project.tech.join(" · ")}</p>
       <div className="mt-auto pt-5">
@@ -81,7 +81,7 @@ export const ProjectsSection = () => (
 
     {more.length > 0 && (
       <div className="mt-14">
-        <h3 className="font-mono text-[0.78125rem] uppercase tracking-[0.08em] text-ink-3">More projects</h3>
+        <h3 className="type-heading text-[1.5rem]">More projects</h3>
         <ul className="mt-4 divide-y divide-line border-y border-line">
           {more.map((project) => (
             <li key={project.id}>
@@ -91,7 +91,7 @@ export const ProjectsSection = () => (
                 rel="noreferrer"
                 className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-4"
               >
-                <span className="shrink-0 font-medium sm:w-40 text-ink group-hover:underline">{project.short}</span>
+                <span className="type-heading shrink-0 sm:w-40 group-hover:underline">{project.short}</span>
                 <span className="flex-1 text-[0.9375rem] leading-[1.55] text-ink-2">
                   {project.summary ?? project.description}
                 </span>

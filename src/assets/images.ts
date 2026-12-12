@@ -16,12 +16,12 @@
 // Hero portrait, 112px, 144px at sm.
 import headshot from "./img/headshot.jpg?w=144;288;432&format=webp&quality=80&as=picture";
 
-// Company logos, 48px to 52px framed tiles.
-import ms from "./img/ms.png?w=96;192&format=webp&quality=88&as=picture";
-import ibm from "./img/ibm.png?w=96;192&format=webp&quality=88&as=picture";
-import as from "./img/as.png?w=96;192&format=webp&quality=88&as=picture";
-import sp from "./img/sp.jpg?w=96;192&format=webp&quality=88&as=picture";
-import st from "./img/st.png?w=96;192&format=webp&quality=88&as=picture";
+// Company logos, framed tiles up to 128px (the experience stage on laptops).
+import ms from "./img/ms.png?w=128;256;384&format=webp&quality=88&as=picture";
+import ibm from "./img/ibm.png?w=128;256;384&format=webp&quality=88&as=picture";
+import as from "./img/as.png?w=128;256;384&format=webp&quality=88&as=picture";
+import sp from "./img/sp.jpg?w=128;256;384&format=webp&quality=88&as=picture";
+import st from "./img/st.png?w=128;256;384&format=webp&quality=88&as=picture";
 
 // Project shots, large showcase cards (up to ~520px wide, 2x retina).
 import nucleus from "./img/nucleus.png?w=640;1120&format=webp&quality=84&as=picture";

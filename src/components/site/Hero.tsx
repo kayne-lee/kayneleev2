@@ -1,14 +1,33 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { identity } from "@/data/portfolio";
-import { cn } from "@/lib/utils";
+import { useScrollThrough } from "@/hooks/use-scroll";
 
 const delay = (ms: number) => ({ "--rise-delay": `${ms}ms` }) as CSSProperties;
 
-/** The landing screen: portrait, concise intro, and copyable social handles. */
+const [first, last] = identity.name.split(" ");
+
+/** One word of the name, each letter stretching out in turn on load. */
+const Word = ({ text, start, style }: { text: string; start: number; style: CSSProperties }) => (
+  <span className="block whitespace-nowrap" style={style} aria-hidden>
+    {[...text].map((letter, i) => (
+      <span key={i} className="stretch-in" style={delay(start + i * 70)}>
+        {letter}
+      </span>
+    ))}
+  </span>
+);
+
+/**
+ * The landing screen. The name is the graphic: "Kayne" flush left and "Lee"
+ * flush right, filling the column. As the visitor scrolls away the two words
+ * slide apart and condense on Archivo's width axis.
+ */
 export const Hero = () => {
   const [copiedHref, setCopiedHref] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const p = useScrollThrough(heroRef);
 
   useEffect(
     () => () => {
@@ -37,87 +56,101 @@ export const Hero = () => {
     timerRef.current = window.setTimeout(() => setCopiedHref(null), 1600);
   };
 
-  return (
-    <section aria-label="Introduction" className="page-wrap pt-16 pb-4 sm:pt-24">
-      <div className="max-w-3xl">
-        {/* The LCP candidate. */}
-        <img
-          src={identity.headshot.img.src}
-          srcSet={identity.headshot.sources.webp}
-          sizes="64px"
-          width={identity.headshot.img.w}
-          height={identity.headshot.img.h}
-          alt={`Portrait of ${identity.name}`}
-          fetchPriority="high"
-          decoding="async"
-          className="rise block h-16 w-16 rounded-2xl object-cover object-[50%_28%] ring-1 ring-line"
-        />
+  // Scroll-linked: words part and condense, and the whole name fades late.
+  const width = 125 - 63 * p;
+  const word = (direction: -1 | 1): CSSProperties => ({
+    fontVariationSettings: `"wdth" ${width}`,
+    transform: `translateX(${direction * p * 14}%)`,
+  });
 
-        <h1
-          className="rise mt-7 text-[2.25rem] font-normal leading-[1.08] tracking-[-0.035em] text-ink sm:text-[3.25rem]"
-          style={delay(60)}
-        >
-          {identity.name}
-        </h1>
+  return (
+    <section ref={heroRef} aria-label="Introduction" className="page-wrap pt-10 pb-6 sm:pt-16">
+      <h1
+        aria-label={identity.name}
+        className="font-wide text-[clamp(4.5rem,20.5vw,14.5rem)] font-extrabold leading-[0.82] tracking-[-0.045em] text-ink"
+        style={{ opacity: 1 - Math.max(0, p - 0.5) * 2 }}
+      >
+        <Word text={first} start={0} style={word(-1)} />
+      </h1>
+
+      <div className="mt-2 grid grid-cols-1 items-end gap-6 sm:mt-0 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-10">
+        <div className="order-2 flex items-end gap-4 sm:order-1 sm:pb-[0.6rem]">
+          {/* The LCP candidate. */}
+          <img
+            src={identity.headshot.img.src}
+            srcSet={identity.headshot.sources.webp}
+            sizes="(min-width: 640px) 104px, 80px"
+            width={identity.headshot.img.w}
+            height={identity.headshot.img.h}
+            alt={`Portrait of ${identity.name}`}
+            fetchPriority="high"
+            decoding="async"
+            className="rise block h-20 w-20 shrink-0 rounded-[1.4rem] object-cover object-[50%_28%] sm:h-[104px] sm:w-[104px]"
+            style={delay(420)}
+          />
+          <p
+            className="rise max-w-[30ch] text-[1rem] leading-[1.5] text-ink-2 sm:text-[1.0625rem]"
+            style={delay(520)}
+          >
+            {identity.headline}
+            <br />
+            {identity.previously}
+          </p>
+        </div>
 
         <p
-          className="rise mt-4 max-w-2xl text-[1.0625rem] leading-[1.6] text-ink-2 sm:text-[1.1875rem]"
-          style={delay(120)}
+          aria-hidden
+          className="order-1 text-right font-wide text-[clamp(4.5rem,20.5vw,14.5rem)] font-extrabold leading-[0.82] tracking-[-0.045em] text-ink sm:order-2"
+          style={{ opacity: 1 - Math.max(0, p - 0.5) * 2 }}
         >
-          {identity.headline}
-          <br />
-          {identity.previously}
+          <Word text={last} start={280} style={word(1)} />
         </p>
       </div>
 
-      {/* Copyable social handles grid */}
+      {/* Copyable social handles: a quiet list, so the name stays the loud thing. */}
       <nav
         aria-label="Social handles"
-        className="rise mt-10 grid max-w-2xl grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2"
-        style={delay(180)}
+        className="rise mt-12 grid grid-cols-1 border-t border-line sm:grid-cols-2 sm:gap-x-10"
+        style={delay(640)}
       >
-        {identity.links.map((link, index) => {
+        {identity.links.map((link) => {
           const isExternal = link.href.startsWith("http");
           const isCopied = copiedHref === link.href;
-          const isFullWidth = identity.links.length % 2 === 1 && index === 0;
 
           return (
-            <div key={link.href} className={cn("min-w-0", isFullWidth && "sm:col-span-2")}>
+            <div key={link.href} className="flex min-w-0 items-center gap-3 border-b border-line py-3">
               <a
                 href={link.href}
                 target={isExternal ? "_blank" : undefined}
                 rel={isExternal ? "noreferrer" : undefined}
-                className="inline-flex items-center gap-1 text-[0.8125rem] font-medium text-ink-3 transition-colors hover:text-ink"
+                className="inline-flex w-24 shrink-0 items-center gap-1 text-[0.875rem] font-medium text-ink-2 transition-colors hover:text-ink"
               >
-                <span>{link.displayName}</span>
+                {link.displayName}
                 <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden />
               </a>
-
-              <div className="mt-1.5 flex items-stretch overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-ink-3">
-                <span className="flex shrink-0 select-none items-center border-r border-line bg-surface-2 px-3 py-2.5 font-mono text-[0.8125rem] leading-none text-ink-3">
-                  {link.prefix}
+              <button
+                type="button"
+                onClick={() => copyHandle(link.href, link.handle)}
+                aria-label={`Copy ${link.displayName} handle ${link.handle}`}
+                title={isCopied ? "Copied!" : `Copy ${link.handle}`}
+                className="group/copy flex min-w-0 flex-1 items-center justify-between gap-2 text-left font-mono text-[0.8125rem]"
+              >
+                <span className="truncate">
+                  <span className="text-ink-3">{link.prefix}</span>
+                  <span className="text-ink">{link.handle}</span>
                 </span>
-                <button
-                  type="button"
-                  onClick={() => copyHandle(link.href, link.handle)}
-                  aria-label={`Copy ${link.displayName} handle ${link.handle}`}
-                  title={isCopied ? "Copied!" : `Copy ${link.handle}`}
-                  className="group/copy flex min-w-0 flex-1 items-center justify-between gap-2 px-3 py-2.5 text-left font-mono text-[0.8125rem] leading-none transition-colors hover:bg-surface-2/60"
-                >
-                  <span className="truncate text-ink">{link.handle}</span>
-                  {isCopied ? (
-                    <span className="inline-flex shrink-0 items-center gap-1 font-sans text-xs font-medium text-ink">
-                      <Check className="h-3.5 w-3.5" aria-hidden />
-                      Copied
-                    </span>
-                  ) : (
-                    <Copy
-                      className="h-3.5 w-3.5 shrink-0 text-ink-3 opacity-60 transition-opacity group-hover/copy:text-ink group-hover/copy:opacity-100"
-                      aria-hidden
-                    />
-                  )}
-                </button>
-              </div>
+                {isCopied ? (
+                  <span className="inline-flex shrink-0 items-center gap-1 font-sans text-xs font-medium text-ink">
+                    <Check className="h-3.5 w-3.5" aria-hidden />
+                    Copied
+                  </span>
+                ) : (
+                  <Copy
+                    className="h-3.5 w-3.5 shrink-0 text-ink-3 opacity-60 transition-opacity group-hover/copy:text-ink group-hover/copy:opacity-100"
+                    aria-hidden
+                  />
+                )}
+              </button>
             </div>
           );
         })}

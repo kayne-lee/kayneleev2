@@ -19,7 +19,7 @@ export const HobbiesSection = () => (
             />
           </div>
           <div className="p-5">
-            <h3 className="text-[1.0625rem] font-medium text-ink">{hobby.title}</h3>
+            <h3 className="type-heading text-[1.125rem]">{hobby.title}</h3>
             <p className="mt-1.5 text-[0.9375rem] leading-[1.55] text-ink-2">{hobby.description}</p>
           </div>
         </li>

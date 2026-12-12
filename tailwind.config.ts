@@ -15,6 +15,8 @@ export default {
       fontFamily: {
         display: ['"DM Sans"', "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", "Helvetica", "Arial", "sans-serif"],
         sans: ['"DM Sans"', "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", "Helvetica", "Arial", "sans-serif"],
+        /** Variable width (wdth 62 to 125): the hero name and company names stretch and condense on it. */
+        wide: ['"Archivo"', '"DM Sans"', "sans-serif"],
         mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
       colors: {
