@@ -3,24 +3,18 @@ import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { identity } from "@/data/portfolio";
 import { useScrollThrough } from "@/hooks/use-scroll";
 
-const delay = (ms: number) => ({ "--rise-delay": `${ms}ms` }) as CSSProperties;
-
 const [first, last] = identity.name.split(" ");
 
-/** One word of the name, each letter stretching out in turn on load. */
-const Word = ({ text, start, style }: { text: string; start: number; style: CSSProperties }) => (
+/** One word of the name. */
+const Word = ({ text, style }: { text: string; style: CSSProperties }) => (
   <span className="block whitespace-nowrap" style={style} aria-hidden>
-    {[...text].map((letter, i) => (
-      <span key={i} className="stretch-in" style={delay(start + i * 70)}>
-        {letter}
-      </span>
-    ))}
+    {text}
   </span>
 );
 
 /**
  * The landing screen. The name is the graphic: "Kayne" flush left and "Lee"
- * flush right, filling the column. As the visitor scrolls away the two words
+ * flush right, filling the column. It shows at once, with no load animation. As the visitor scrolls away the two words
  * slide apart and condense on Archivo's width axis.
  */
 export const Hero = () => {
@@ -70,7 +64,7 @@ export const Hero = () => {
         className="font-wide text-[clamp(4.5rem,20.5vw,14.5rem)] font-extrabold leading-[0.82] tracking-[-0.045em] text-ink"
         style={{ opacity: 1 - Math.max(0, p - 0.5) * 2 }}
       >
-        <Word text={first} start={0} style={word(-1)} />
+        <Word text={first} style={word(-1)} />
       </h1>
 
       <div className="mt-2 grid grid-cols-1 items-end gap-6 sm:mt-0 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-10">
@@ -85,12 +79,10 @@ export const Hero = () => {
             alt={`Portrait of ${identity.name}`}
             fetchPriority="high"
             decoding="async"
-            className="rise block h-20 w-20 shrink-0 rounded-[1.4rem] object-cover object-[50%_28%] sm:h-[104px] sm:w-[104px]"
-            style={delay(420)}
+            className="block h-20 w-20 shrink-0 rounded-[1.4rem] object-cover object-[50%_28%] sm:h-[104px] sm:w-[104px]"
           />
           <p
-            className="rise max-w-[30ch] text-[1rem] leading-[1.5] text-ink-2 sm:text-[1.0625rem]"
-            style={delay(520)}
+            className="max-w-[30ch] text-[1rem] leading-[1.5] text-ink-2 sm:text-[1.0625rem]"
           >
             {identity.headline}
             <br />
@@ -103,15 +95,14 @@ export const Hero = () => {
           className="order-1 text-right font-wide text-[clamp(4.5rem,20.5vw,14.5rem)] font-extrabold leading-[0.82] tracking-[-0.045em] text-ink sm:order-2"
           style={{ opacity: 1 - Math.max(0, p - 0.5) * 2 }}
         >
-          <Word text={last} start={280} style={word(1)} />
+          <Word text={last} style={word(1)} />
         </p>
       </div>
 
       {/* Copyable social handles: a quiet list, so the name stays the loud thing. */}
       <nav
         aria-label="Social handles"
-        className="rise mt-12 grid grid-cols-1 border-t border-line sm:grid-cols-2 sm:gap-x-10"
-        style={delay(640)}
+        className="mt-12 grid grid-cols-1 border-t border-line sm:grid-cols-2 sm:gap-x-10"
       >
         {identity.links.map((link) => {
           const isExternal = link.href.startsWith("http");
