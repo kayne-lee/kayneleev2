@@ -70,3 +70,41 @@ export const useScrollAcross = (ref: RefObject<HTMLElement>, band = 0.5) => {
 
   return progress;
 };
+
+/**
+ * How far an element has risen up the screen: 0 while its top is below
+ * `from` (a fraction of the viewport height), 1 once it reaches `to`. For
+ * effects that play out as a short element scrolls into view. Always 1 when
+ * the visitor asks for reduced motion.
+ */
+export const useScrollIn = (ref: RefObject<HTMLElement>, from = 0.95, to = 0.55) => {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    if (reducedMotion()) {
+      setProgress(1);
+      return;
+    }
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const node = ref.current;
+      if (!node) return;
+      const top = node.getBoundingClientRect().top / window.innerHeight;
+      setProgress(Math.min(1, Math.max(0, (from - top) / (from - to))));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [ref, from, to]);
+
+  return progress;
+};
