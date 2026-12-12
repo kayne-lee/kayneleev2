@@ -398,7 +398,7 @@ export const hobbies: Hobby[] = [
 ];
 
 /** Interests without a photo, listed under the photo grid. */
-export const alsoInto = ["Running", "Piano", "Gundam builds", "Markets", "Brawl Stars (top 100 in Canada)"];
+export const alsoInto = ["Running", "Piano", "Gundam builds", "Markets", "Pickleball", "Volleyball", "Poker", "Hackathons", "Competitive programming (peak top 50 in NeetCode Versus mode)", "Brawl Stars (top 100 in Canada)"];
 
 export type Activity = {
   id: number;
