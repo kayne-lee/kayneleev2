@@ -16,7 +16,7 @@ const CompanyName = ({ job, className }: { job: Job; className?: string }) => (
 
 const Meta = ({ job }: { job: Job }) => (
   <div className="flex items-center gap-5">
-    <Mark image={job.image} alt="" sizes="(min-width: 1024px) 128px, (min-width: 768px) 104px, 84px" className="h-[84px] w-[84px] shrink-0 rounded-[1.25rem] md:h-[104px] md:w-[104px] md:rounded-[1.5rem] lg:h-32 lg:w-32 lg:rounded-[1.75rem]" />
+    <Mark image={job.image} alt="" sizes="(min-width: 1024px) 128px, (min-width: 768px) 104px, 84px" className="h-[84px] w-[84px] shrink-0 rounded-[1.25rem] bg-white/85 md:h-[104px] md:w-[104px] md:rounded-[1.5rem] lg:h-32 lg:w-32 lg:rounded-[1.75rem]" />
     <div className="min-w-0">
       <p className="text-[1rem] font-medium leading-snug text-ink">{job.title}</p>
       <p className="text-[0.875rem] leading-snug text-ink-3">

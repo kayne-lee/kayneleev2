@@ -20,7 +20,7 @@ import headshot from "./img/headshot.jpg?w=144;288;432&format=webp&quality=80&as
 import ms from "./img/ms.png?w=128;256;384&format=webp&quality=88&as=picture";
 import ibm from "./img/ibm.png?w=128;256;384&format=webp&quality=88&as=picture";
 import as from "./img/as.png?w=128;256;384&format=webp&quality=88&as=picture";
-import sp from "./img/sp.jpg?w=128;256;384&format=webp&quality=88&as=picture";
+import sp from "./img/sp.png?w=128;256;384&format=webp&quality=88&as=picture";
 import st from "./img/st.png?w=128;256;384&format=webp&quality=88&as=picture";
 
 // Project shots, large showcase cards (up to ~520px wide, 2x retina).
