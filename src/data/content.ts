@@ -76,7 +76,7 @@ export type Job = {
 export const experience: Job[] = [
   {
     id: 1,
-    title: "Software Engineer Intern (Return Offer)",
+    title: "Software Engineer Intern",
     company: "Microsoft",
     period: "May 2026 to August 2026",
     shortPeriod: "2026",
@@ -92,7 +92,7 @@ export const experience: Job[] = [
   },
   {
     id: 2,
-    title: "Software Engineer Intern (Return Offer)",
+    title: "Software Engineer Intern",
     company: "IBM",
     period: "September 2025 to April 2026",
     shortPeriod: "2025",

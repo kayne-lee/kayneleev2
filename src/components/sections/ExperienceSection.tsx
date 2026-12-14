@@ -116,7 +116,10 @@ export const ExperienceSection = () => {
             ref={(node) => (itemRefs.current[i] = node)}
             data-index={i}
             aria-label={`${entry.title} at ${entry.company}`}
-            className="border-t border-line py-10 first:border-t-0 first:pt-0 md:flex md:min-h-[50vh] md:flex-col md:justify-center md:border-t-0 md:py-[8vh] md:first:pt-0"
+            className={cn(
+              "border-t border-line py-10 transition-[filter,opacity] duration-300 ease-out first:border-t-0 first:pt-0 md:flex md:min-h-[50vh] md:flex-col md:justify-center md:border-t-0 md:py-[8vh] md:first:pt-0",
+              i === active ? "opacity-100" : "blur-[2.5px] opacity-45",
+            )}
           >
             <div className="mb-6 md:hidden">
               <CompanyName job={entry} className="text-[clamp(2.5rem,13vw,4.25rem)]" />
