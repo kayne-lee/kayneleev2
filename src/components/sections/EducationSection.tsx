@@ -69,9 +69,9 @@ export const EducationSection = () => {
           {TICKS.map((tick, i) => (
             <span
               key={tick.label}
-              // The first and last Januarys sit close to the start and finish:
-              // drop their labels on phones so they don't collide.
-              className={`absolute whitespace-nowrap text-[0.8125rem] tabular-nums text-ink-3 ${i === 1 || i === TICKS.length - 2 ? "hidden sm:block" : ""}`}
+              // The first and last Januarys sit close to the start and finish,
+              // so their labels are hidden at every width to avoid collisions.
+              className={`absolute whitespace-nowrap text-[0.8125rem] tabular-nums text-ink-3 ${i === 1 || i === TICKS.length - 2 ? "hidden" : ""}`}
               style={{
                 left: `${tick.at}%`,
                 transform: i === 0 ? "none" : i === TICKS.length - 1 ? "translateX(-100%)" : "translateX(-50%)",

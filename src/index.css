@@ -42,8 +42,10 @@
     --secondary-foreground: var(--ink-1);
     --muted: var(--surface-2);
     --muted-foreground: var(--ink-3);
-    /* Apple blue: buttons, links, progress, element numbers, focus rings. */
-    --accent: 211 100% 50%;
+    /* Apple blue: buttons, progress, element numbers, focus rings. */
+    --accent: 211 100% 44%;
+    /* A darker blue for link text, so it clears AA on light glass. */
+    --accent-text: 211 100% 32%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
@@ -61,7 +63,9 @@
 
       --ink-1: 240 11% 96.5%;
       --ink-2: 240 5% 65%;
-      --ink-3: 240 4% 50%;
+      --ink-3: 240 5% 58%;
+      /* Brighter link blue so it stays readable on dark glass. */
+      --accent-text: 211 100% 70%;
       --paper: 210 33% 9%;
       --surface-2: 0 0% 100% / 0.1;
       --line: 0 0% 100% / 0.12;
@@ -219,7 +223,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    color: hsl(var(--accent));
+    color: hsl(var(--accent-text));
     font-weight: 500;
   }
 

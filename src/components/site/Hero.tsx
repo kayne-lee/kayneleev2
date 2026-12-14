@@ -73,7 +73,7 @@ export const Hero = () => {
         </div>
 
         <p aria-hidden className={`${nameClass} order-1 text-right sm:order-2`}>
-          <span className="block whitespace-nowrap" aria-hidden>
+          <span className="block whitespace-nowrap">
             {last}
           </span>
         </p>
