@@ -32,6 +32,7 @@ import cc from "./img/cc.png?w=640;1120&format=webp&quality=84&as=picture";
 import offbeat from "./img/offbeat.webp?w=640;1120&format=webp&quality=84&as=picture";
 import duet from "./img/duet.png?w=640;1120&format=webp&quality=84&as=picture";
 import yin from "./img/yin.png?w=640;1120&format=webp&quality=84&as=picture";
+import tokamak from "./img/tokamak.png?w=640;1120&format=webp&quality=84&as=picture";
 
 // Extracurricular marks, 48px framed tiles.
 import QTMA from "./img/QTMA.png?w=96;192&format=webp&quality=88&as=picture";
@@ -72,6 +73,7 @@ export const IMAGES = {
   offbeat,
   yin,
   duet,
+  tokamak,
   QTMA,
   QMIND,
   ICONS,

@@ -76,14 +76,14 @@ export type Job = {
 export const experience: Job[] = [
   {
     id: 1,
-    title: "Software Engineer Intern",
+    title: "Software Engineer Intern (Return Offer)",
     company: "Microsoft",
     period: "May 2026 to August 2026",
     shortPeriod: "2026",
     location: "Redmond, Washington",
     bullets: [
       "Built a C# and Python benchmarking harness in Azure ML evaluating PermutationSHAP, TreeSHAP, and MC-Oracle explainers on payment risk models for accuracy, stability, and production latency.",
-      "Shipped an incident response agent with tool calling over Kusto telemetry that triages flagged payment decisions, detects model drift and false positive spikes, and routes reviewer-ready summaries.",
+      "Shipped an incident response agent with tool calling over Kusto telemetry that triages flagged payment decisions, detects model drift and false positive spikes, and routes reviewer-ready summaries, cutting reviewer triage time 84% across 500 incidents.",
       "Authored SCOPE jobs on COSMOS distributed compute, building datasets across 24M+ payment predictions.",
       "Scoped agent tool calls to each user's own data access, enforcing per-user authorization across tenants.",
       "Cut false positives 17% with stacked LightGBM ensembles; sampling cut explainer compute 62%.",
@@ -92,7 +92,7 @@ export const experience: Job[] = [
   },
   {
     id: 2,
-    title: "Software Engineer Intern",
+    title: "Software Engineer Intern (Return Offer)",
     company: "IBM",
     period: "September 2025 to April 2026",
     shortPeriod: "2025",
@@ -178,11 +178,23 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 15,
+    title: "Tokamak: Every AI Coding Agent Limit in One Ring",
+    short: "Tokamak",
+    description:
+      "A native macOS menu bar app that shows how much room you have left in Claude Code, Codex, Antigravity, Grok, and OpenCode, in one ring. The ring tracks the lowest limit across every connected account, tints amber at 80% used and red at 95%, and lists the 5-hour, weekly, and monthly windows with reset times. It reuses each CLI's saved login, with no API-key screen and no Tokamak account, and is read-only: it reads usage fields, never prompt content, and never writes to the agent folders. SwiftUI, 98 tests, MIT licensed, with a live landing page and demo video.",
+    tech: ["Swift", "SwiftUI", "macOS", "Swift Testing", "GitHub Actions"],
+    link: "github.com/kayne-lee/tokamak",
+    live: "tokamak-eight.vercel.app",
+    image: "tokamak",
+    featured: true,
+  },
+  {
     id: 6,
     title: "Offbeat: Local-First WHOOP 5.0 / MG Companion",
     short: "Offbeat",
     description:
-      "A local-first companion that lets you keep using your WHOOP 5.0 / MG strap after the membership ends. No account, no subscription, no cloud. Syncs directly over Bluetooth (CoreBluetooth via bleak) into a local SQLite database, persisting each chunk before acknowledging it so interrupted syncs never lose data. Computes sleep, HRV, resting HR, recovery, strain, VO₂ max, Offbeat Age, physiological stress, and OLS habit-impact regressions on-device, with a personal IRLS recovery model calibrated against imported WHOOP exports and rolling 28-day MAD anomaly detection. Ships a pure-Python 3×MLP + 4-state HMM sleep-stage classifier trained on PhysioNet polysomnography (68.7% accuracy, κ = 0.477, Macro-F1 = 0.617 in 31-subject LOSO CV), a local React + TypeScript dashboard, an MCP server for AI agents, and optional on-device Hugging Face summaries. Published to PyPI (offbeat) and npm (getoffbeat), with a live browser demo at getoffbeat.vercel.app.",
+      "A local-first companion that lets you keep using your WHOOP 5.0 / MG strap after the membership ends. No account, no subscription, no cloud. Syncs directly over Bluetooth (CoreBluetooth via bleak) into a local SQLite database, persisting each chunk before acknowledging it so interrupted syncs never lose data. Computes sleep, HRV, resting HR, recovery, strain, VO₂ max, Offbeat Age, physiological stress, and OLS habit-impact regressions on-device, with a personal IRLS recovery model calibrated against imported WHOOP exports and rolling 28-day MAD anomaly detection. Ships a pure-Python 3×MLP + 4-state HMM sleep-stage classifier trained on PhysioNet polysomnography (68.7% accuracy, κ = 0.477, Macro-F1 = 0.617 in 31-subject LOSO CV), a local React + TypeScript dashboard, a native SwiftUI macOS menu bar app, an MCP server for AI agents, and optional on-device Hugging Face summaries. Published to PyPI (offbeat) and npm (getoffbeat), with a live browser demo at getoffbeat.vercel.app.",
     tech: [
       "Python",
       "Bluetooth LE (bleak)",
@@ -206,8 +218,8 @@ export const projects: Project[] = [
     title: "Duet: A Coding Agent That Edits Alongside You",
     short: "Duet",
     description:
-      "A coding agent that joins your editor as a Yjs peer, so you can keep typing while it works. A model takes seconds to write a patch, and by the time it lands the file has changed. Duet anchors every line with a CRDT relative position before calling the model, then rebases each search-and-replace edit onto the live document, accepting only an unambiguous match. Any edit that would touch text you changed in the meantime is dropped and reported instead of overwriting you, and undo is scoped per actor, so Ctrl-Z never rolls back the agent's work or yours. The rule that nothing you type is lost is enforced by a conflict-replay suite and 200 seeded fuzz interleavings. Runs on Claude or a local model through Ollama, with a live in-browser demo of the rebase.",
-    tech: ["TypeScript", "Yjs", "CRDT", "CodeMirror", "WebSockets", "Claude API", "Ollama", "Vitest"],
+      "A coding agent that joins your editor as a Yjs peer, so you can keep typing while it works. A model takes seconds to write a patch, and by the time it lands the file has changed. Duet anchors every line with a CRDT relative position before calling the model, then rebases each search-and-replace edit onto the live document, accepting only an unambiguous match. Any edit that would touch text you changed in the meantime is dropped and reported instead of overwriting you, and undo is scoped per actor, so Ctrl-Z never rolls back the agent's work or yours. The rule that nothing you type is lost is enforced by a conflict-replay suite and 200 seeded fuzz interleavings. v0.2 adds real file editing with a request box, per-hunk receipts with retry for dropped edits, a disk guard so it never overwrites changes it did not make, and an OpenCode backend by default alongside Claude and Ollama. Includes a live in-browser demo of the rebase.",
+    tech: ["TypeScript", "Yjs", "CRDT", "CodeMirror", "WebSockets", "OpenCode", "Claude API", "Ollama", "Vitest"],
     link: "github.com/kayne-lee/duet",
     live: "duet-nine-mu.vercel.app",
     image: "duet",
@@ -450,15 +462,21 @@ export const current = {
   projects: [
     {
       id: 1,
-      title: "Advisor Score",
-      description: "Working on deploying advisor score soon, then focusing on learning and studying more ML stuff.",
-      tech: ["AWS", "LangChain", "LLMs"],
+      title: "Tokamak",
+      description: "Shipping a native macOS menu bar app that shows remaining AI coding agent limits across Claude Code, Codex, Antigravity, Grok and OpenCode in one ring.",
+      tech: ["Swift", "SwiftUI", "macOS"],
     },
     {
       id: 2,
-      title: "ML Learning",
-      description: "Diving deeper into machine learning concepts and building AI agents.",
-      tech: ["Python", "ML", "AI"],
+      title: "Duet",
+      description: "Building v0.2 of the CRDT coding agent: real file editing, per-hunk receipts and retry, and an OpenCode backend.",
+      tech: ["TypeScript", "Yjs", "CRDT", "OpenCode"],
+    },
+    {
+      id: 3,
+      title: "Offbeat",
+      description: "Adding a native SwiftUI macOS app with sleep, recovery and strain rings to the subscription-free WHOOP companion.",
+      tech: ["Python", "Swift", "SQLite"],
     },
   ],
   gymProgress: [
@@ -505,7 +523,7 @@ export const current = {
  * get_status tool returns it. Update `updated` whenever you change it.
  */
 export const status = {
-  updated: "2026-11-24",
+  updated: "2026-12-14",
   summary: "Final-year Computer Engineering student at Queen's University, graduating June 2027.",
   lookingFor: "Full-time software engineering roles starting after graduation in 2027.",
   interests: ["AI agents", "ML systems", "Backend and infrastructure"],
@@ -527,7 +545,7 @@ export const faq: { question: string; answer: string }[] = [
   },
   {
     question: "What are you focused on right now?",
-    answer: "Building AI agents and going deeper on machine learning, plus getting AdvisorScore deployed.",
+    answer: "Building developer tools for AI coding agents — Tokamak, Duet and Offbeat — and going deeper on machine learning, while looking for full-time software engineering roles starting in 2027.",
   },
   {
     question: "What's the best way to reach you?",
