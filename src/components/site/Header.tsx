@@ -40,7 +40,10 @@ export const Header = () => {
                   to={path}
                   className={cn(
                     "text-[0.9375rem] transition-colors",
-                    active ? "font-medium text-ink" : "text-ink-3 hover:text-ink",
+                    // The active pill overhangs into the gap, so moving it between links never shifts the bar.
+                    active
+                      ? "-mx-3.5 rounded-full bg-[hsl(var(--glass-strong))] px-3.5 py-1.5 font-medium text-ink shadow-[inset_0_0_0_1px_hsl(var(--glass-border))]"
+                      : "text-ink-3 hover:text-ink",
                   )}
                 >
                   {section.nav}
@@ -54,7 +57,7 @@ export const Header = () => {
             className={cn(
               "rounded-full px-3.5 py-1.5 text-[0.875rem] font-medium transition-colors",
               pathname === "/contact"
-                ? "bg-ink text-paper"
+                ? "bg-accent text-accent-foreground"
                 : "text-ink-2 hover:bg-surface-2 hover:text-ink",
             )}
           >

@@ -1,27 +1,18 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { identity } from "@/data/portfolio";
-import { useScrollThrough } from "@/hooks/use-scroll";
 
 const [first, last] = identity.name.split(" ");
-
-/** One word of the name. */
-const Word = ({ text, style }: { text: string; style: CSSProperties }) => (
-  <span className="block whitespace-nowrap" style={style} aria-hidden>
-    {text}
-  </span>
-);
+const nameClass = "type-display text-[clamp(4.5rem,20.5vw,14.5rem)] font-bold leading-[0.82]";
 
 /**
  * The landing screen. The name is the graphic: "Kayne" flush left and "Lee"
- * flush right, filling the column. It shows at once, with no load animation. As the visitor scrolls away the two words
- * slide apart and condense on Archivo's width axis.
+ * flush right. It shows at once, with no load animation, and nothing here
+ * follows the scroll.
  */
 export const Hero = () => {
   const [copiedHref, setCopiedHref] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
-  const heroRef = useRef<HTMLElement>(null);
-  const p = useScrollThrough(heroRef);
 
   useEffect(
     () => () => {
@@ -50,21 +41,12 @@ export const Hero = () => {
     timerRef.current = window.setTimeout(() => setCopiedHref(null), 1600);
   };
 
-  // Scroll-linked: words part and condense, and the whole name fades late.
-  const width = 125 - 63 * p;
-  const word = (direction: -1 | 1): CSSProperties => ({
-    fontVariationSettings: `"wdth" ${width}`,
-    transform: `translateX(${direction * p * 14}%)`,
-  });
-
   return (
-    <section ref={heroRef} aria-label="Introduction" className="page-wrap pt-10 pb-6 sm:pt-16">
-      <h1
-        aria-label={identity.name}
-        className="font-wide text-[clamp(4.5rem,20.5vw,14.5rem)] font-extrabold leading-[0.82] tracking-[-0.045em] text-ink"
-        style={{ opacity: 1 - Math.max(0, p - 0.5) * 2 }}
-      >
-        <Word text={first} style={word(-1)} />
+    <section aria-label="Introduction" className="page-wrap pt-10 pb-6 sm:pt-16">
+      <h1 aria-label={identity.name} className={nameClass}>
+        <span className="block whitespace-nowrap" aria-hidden>
+          {first}
+        </span>
       </h1>
 
       <div className="mt-2 grid grid-cols-1 items-end gap-6 sm:mt-0 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-10">
@@ -90,26 +72,27 @@ export const Hero = () => {
           </p>
         </div>
 
-        <p
-          aria-hidden
-          className="order-1 text-right font-wide text-[clamp(4.5rem,20.5vw,14.5rem)] font-extrabold leading-[0.82] tracking-[-0.045em] text-ink sm:order-2"
-          style={{ opacity: 1 - Math.max(0, p - 0.5) * 2 }}
-        >
-          <Word text={last} style={word(1)} />
+        <p aria-hidden className={`${nameClass} order-1 text-right sm:order-2`}>
+          <span className="block whitespace-nowrap" aria-hidden>
+            {last}
+          </span>
         </p>
       </div>
 
       {/* Copyable social handles: a quiet list, so the name stays the loud thing. */}
       <nav
         aria-label="Social handles"
-        className="mt-12 grid grid-cols-1 border-t border-line sm:grid-cols-2 sm:gap-x-10"
+        className="mt-12 grid grid-cols-1 border-t border-[hsl(var(--glass-border))] sm:grid-cols-2 sm:gap-x-10"
       >
         {identity.links.map((link) => {
           const isExternal = link.href.startsWith("http");
           const isCopied = copiedHref === link.href;
 
           return (
-            <div key={link.href} className="flex min-w-0 items-center gap-3 border-b border-line py-3">
+            <div
+              key={link.href}
+              className="flex min-w-0 items-center gap-3 border-b border-[hsl(var(--glass-border))] py-3"
+            >
               <a
                 href={link.href}
                 target={isExternal ? "_blank" : undefined}

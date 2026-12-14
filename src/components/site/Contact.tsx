@@ -1,21 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
-import { useRef } from "react";
 import { identity } from "@/data/portfolio";
-import { settle, useScrollIn } from "@/hooks/use-scroll";
 import { Rise } from "./Rise";
 
 /** Grounded closing section with direct links. */
 export const Contact = () => {
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const stretch = settle(useScrollIn(titleRef, 1, 0.6));
   return (
   <footer aria-labelledby="contact-title" className="page-wrap mt-28 border-t border-line py-20 sm:mt-36 sm:py-24">
-    <h2
-      id="contact-title"
-      ref={titleRef}
-      className="type-display text-[2.5rem] sm:text-[3.5rem]"
-      style={{ fontVariationSettings: `"wdth" ${70 + 42 * stretch}` }}
-    >
+    <h2 id="contact-title" className="type-display text-[2.5rem] sm:text-[3.5rem]">
       Get in touch
     </h2>
     <p className="mt-3.5 max-w-lg text-[1.0625rem] leading-[1.55] text-ink-3">
