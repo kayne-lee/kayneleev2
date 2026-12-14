@@ -1,5 +1,5 @@
 import { Fragment, type CSSProperties } from "react";
-import { Atom, Cog, Croissant, Database, Link, Network, Plug, RefreshCw, Sparkles, Wind, Workflow, Zap } from "lucide-react";
+import { Atom, Bird, Clapperboard, Cog, Croissant, Database, Link, Network, Plug, Rabbit, RefreshCw, Sparkles, Wind, Workflow, Zap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { iconUrl } from "@/assets/icons";
 
@@ -32,6 +32,8 @@ const categories: Category[] = [
       { name: "C#", icon: "logos:c-sharp" },
       { name: "Java", icon: "logos:java" },
       { name: "SQL", fallback: Database },
+      { name: "Swift", fallback: Bird },
+      { name: "Go", fallback: Rabbit },
     ],
   },
   {
@@ -43,6 +45,7 @@ const categories: Category[] = [
       { name: "Tailwind CSS", fallback: Wind },
       { name: "Redux", fallback: Atom },
       { name: "Vite", fallback: Zap },
+      { name: "Playwright", fallback: Clapperboard },
     ],
   },
   {
@@ -107,11 +110,12 @@ const SYMBOLS: Record<string, string> = {
   "Next.js": "Nx", "Tailwind CSS": "Tw", Redux: "Rx", FastAPI: "Fa", "Node.js": "No", tRPC: "Tr",
   PostgreSQL: "Pg", MongoDB: "Mg", Supabase: "Sb", SQLite: "Sl", LangGraph: "Lg", LangChain: "Lc",
   MCP: "Mc", "Hugging Face": "Hf", PyTorch: "Pt", AWS: "Aw", Azure: "Az", Kubernetes: "K8", "CI/CD": "Ci",
+  Swift: "Sw", Go: "Go", Playwright: "Pw",
 };
 const symbol = (name: string) => SYMBOLS[name] ?? name.slice(0, 2);
 
 /* Classic short-form shape: period 1 has 2 cells, periods 2-3 have 8, period 4 has 18.
-   The 33 tools fill 33 of the 36 slots, leaving 3 dashed "undiscovered" cells. */
+   The 36 tools fill all 36 slots. */
 const PERIODS = [
   { period: 1, cols: [1, 18] },
   { period: 2, cols: [1, 2, 13, 14, 15, 16, 17, 18] },
@@ -153,12 +157,6 @@ const Element = ({ skill, tint, n }: { skill: Skill; tint: string; n: number }) 
   </li>
 );
 
-const Empty = () => (
-  <li className="flex aspect-[5/6] items-center justify-center rounded-[10px] border border-dashed border-[hsl(var(--ink-1)/0.18)] sm:rounded-xl" aria-hidden>
-    <span className="text-[0.7rem] font-mono text-ink-3/50">?</span>
-  </li>
-);
-
 /**
  * A compact periodic table: group numbers across the top, period numbers down
  * the left, color-coded families, and skills numbered straight through.
@@ -186,9 +184,7 @@ const Periodic = () => (
               const cell = CELLS.get(`${period}-${col}`);
               return cell ? (
                 <Element key={`${period}-${col}`} skill={cell.skill} tint={cell.tint} n={cell.n} />
-              ) : (
-                <Empty key={`${period}-${col}`} />
-              );
+              ) : null;
             })}
           </Fragment>
         ))}
