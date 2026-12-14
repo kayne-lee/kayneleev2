@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 /* ============================================================================
-   GLASS: a fixed slate-blue wallpaper, one translucent glass material for the
-   bar, cards, tiles, buttons and chips, Apple system type, and one blue accent.
+   GLASS: a fixed warm stone/sand wallpaper, one translucent glass material for
+   the bar, cards, tiles, buttons and chips, Apple system type, and one blue accent.
    Colour tokens are HSL channel triplets: use them as hsl(var(--x)) or
    hsl(var(--x) / 0.5); glass triplets carry their own alpha after the slash.
    ========================================================================= */
@@ -51,7 +51,7 @@
     --destructive-foreground: 0 0% 100%;
     --border: var(--line);
     --input: var(--line);
-    --ring: var(--accent);
+    --ring: var(--accent-text);
     --radius: 0.875rem;
 
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -87,7 +87,7 @@
 
   html {
     /* The wallpaper's top edge, seen when rubber-banding past the page. */
-    background-color: #5c7889;
+    background-color: #c9c7bf;
     scroll-padding-top: 6rem;
   }
 
@@ -99,9 +99,9 @@
     z-index: -1;
     background:
       radial-gradient(60% 50% at 10% 0%, rgba(255, 255, 255, 0.85), transparent 70%),
-      radial-gradient(55% 45% at 90% 0%, rgba(188, 208, 230, 0.55), transparent 70%),
-      radial-gradient(80% 45% at 50% 100%, rgba(169, 161, 158, 0.95), transparent 70%),
-      linear-gradient(180deg, #5c7889, #677e8c 45%, #8e9791);
+      radial-gradient(55% 45% at 90% 0%, rgba(240, 230, 214, 0.6), transparent 70%),
+      radial-gradient(85% 55% at 50% 100%, rgba(230, 216, 196, 0.85), transparent 70%),
+      linear-gradient(180deg, #c9c7bf 0%, #d4cec4 35%, #dfd5c7 65%, #e6d8c4 85%, #d5cabd 100%);
   }
 
   body {
@@ -132,7 +132,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid hsl(var(--accent));
+    outline: 2px solid hsl(var(--accent-text));
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -141,15 +141,15 @@
      specificity, so an earlier match would lose to them. */
   @media (prefers-color-scheme: dark) {
     html {
-      background-color: #101820;
+      background-color: #151412;
     }
 
     body::before {
       background:
         radial-gradient(60% 50% at 10% 0%, rgba(255, 255, 255, 0.06), transparent 70%),
-        radial-gradient(55% 45% at 90% 0%, rgba(70, 115, 175, 0.3), transparent 70%),
-        radial-gradient(80% 45% at 50% 100%, rgba(169, 161, 158, 0.12), transparent 70%),
-        linear-gradient(180deg, #101820, #131b25);
+        radial-gradient(55% 45% at 90% 0%, rgba(190, 165, 135, 0.22), transparent 70%),
+        radial-gradient(85% 55% at 50% 100%, rgba(190, 170, 145, 0.22), transparent 70%),
+        linear-gradient(180deg, #151412, #1d1a17 60%, #211d19);
     }
   }
 }

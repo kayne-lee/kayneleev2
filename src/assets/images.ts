@@ -35,9 +35,9 @@ import yin from "./img/yin.png?w=640;1120&format=webp&quality=84&as=picture";
 import tokamak from "./img/tokamak.png?w=640;1120&format=webp&quality=84&as=picture";
 
 // Extracurricular marks, 48px framed tiles.
-import QTMA from "./img/QTMA.png?w=96;192&format=webp&quality=88&as=picture";
-import QMIND from "./img/QMIND.png?w=96;192&format=webp&quality=88&as=picture";
-import ICONS from "./img/ICONS.png?w=96;192&format=webp&quality=88&as=picture";
+import QTMA from "./img/QTMA.png?w=256;384&format=webp&quality=88&as=picture";
+import QMIND from "./img/QMIND.png?w=256;384&format=webp&quality=88&as=picture";
+import ICONS from "./img/ICONS.png?w=256;384&format=webp&quality=88&as=picture";
 
 // Hobby photos, 4:3 cards up to ~340px wide, object-cover.
 import Football from "./img/Football.png?w=400;800&format=webp&quality=80&as=picture";

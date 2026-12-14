@@ -27,8 +27,8 @@ export const Entry = ({ image, title, subtitle, location, meta, body, bullets, c
         <Mark
           image={image}
           alt={subtitle ?? title}
-          sizes="(min-width: 768px) 72px, 64px"
-          className="h-16 w-16 shrink-0 rounded-2xl md:h-[72px] md:w-[72px]"
+          sizes="(min-width: 768px) 144px, 128px"
+          className="h-16 w-32 shrink-0 rounded-2xl bg-white/85 md:h-[72px] md:w-36"
         />
       )}
       <div className="min-w-0">

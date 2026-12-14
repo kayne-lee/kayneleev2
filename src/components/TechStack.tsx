@@ -104,7 +104,7 @@ const symbol = (name: string) => SYMBOLS[name] ?? name.slice(0, 2);
 const Element = ({ skill, n }: { skill: Skill; n: number }) => (
   <li className="surface-card relative flex aspect-[4/5] flex-col justify-between rounded-[14px] p-2.5 transition duration-200 motion-safe:hover:-translate-y-0.5 sm:p-3">
     <div className="flex items-start justify-between">
-      <span className="text-[0.75rem] font-semibold tabular-nums text-accent">{n}</span>
+      <span className="text-[0.75rem] font-semibold tabular-nums text-[hsl(var(--accent-text))]">{n}</span>
       <SkillIcon skill={skill} className="h-4 w-4 opacity-80" />
     </div>
     <span className="font-sans text-[clamp(1.75rem,3.4vw,2.75rem)] font-extrabold leading-none tracking-[-0.04em] text-ink">

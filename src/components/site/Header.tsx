@@ -38,6 +38,7 @@ export const Header = () => {
                 <Link
                   key={section.id}
                   to={path}
+                  aria-current={active ? "page" : undefined}
                   className={cn(
                     "text-[0.9375rem] transition-colors",
                     // The active pill overhangs into the gap, so moving it between links never shifts the bar.
@@ -54,6 +55,7 @@ export const Header = () => {
 
           <Link
             to="/contact"
+            aria-current={pathname === "/contact" ? "page" : undefined}
             className={cn(
               "rounded-full px-3.5 py-1.5 text-[0.875rem] font-medium transition-colors",
               pathname === "/contact"

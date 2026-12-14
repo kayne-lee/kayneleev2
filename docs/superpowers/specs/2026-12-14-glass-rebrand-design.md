@@ -9,7 +9,7 @@ Replace the current bold editorial look on the portfolio with a minimal Apple-st
 
 ## Goals
 
-- Fixed blue-slate wallpaper sampled from the reference image, with cool white/blue highlights and a warm sand glow along the bottom.
+- Fixed warm stone/sand wallpaper sampled from the reference image's warm tones, with soft white/cream highlights and a warm sand glow along the bottom (revised from the initial slate-blue pass after feedback to use more of the warm background and less blue).
 - One translucent glass material across header, cards, tiles, buttons, and chips: translucent fill, crisp light hairline, `backdrop-filter: blur(28px) saturate(1.5)`, soft blue-black shadow, large radii.
 - Apple system typography: SF Pro system stack, tight-tracked 600-weight headings, small uppercase/quiet metadata; no Google Fonts.
 - Apple blue (`#007aff`) as the single accent; replace the previous gold accent.
@@ -32,7 +32,7 @@ Replace the current bold editorial look on the portfolio with a minimal Apple-st
 
 ## Design decisions
 
-- **Wallpaper:** fixed layered background on `body`: white radial highlight top-left, cool blue radial top-right, warm sand radial bottom, over a slate-blue gradient using sampled colors `#5c7889`, `#677e8c`, `#8e9791`, `#a9a19e`. Dark mode uses near-black slate with muted blue/cool glows.
+- **Wallpaper:** fixed layered background on `body`: white radial highlight top-left, warm cream radial top-right, warm sand radial bottom, over a light warm stone/sand gradient (`#c9c7bf`, `#d4cec4`, `#dfd5c7`, `#e6d8c4`, `#d5cabd`) with contrast-safe ink ratios on raw wallpaper. Dark mode uses warm near-black with muted sand glows.
 - **Glass tokens:** light glass fill `rgba(255,255,255,0.55)`, strong `0.74`, border `rgba(255,255,255,0.68)`, highlight `rgba(255,255,255,0.5)`; dark glass uses dark translucent fills and `rgba(255,255,255,0.14)` borders. Emphasis via `saturate()` with blur.
 - **Text colors:** dark slate ink on light glass (light mode) and `#f5f5f7`/`#a1a1aa`/`#7c7c85` (dark mode), checked for contrast.
 - **Typography:** `-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", sans-serif`; mono `ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace`. `.type-display` = 600 weight, `letter-spacing: -0.04em`, `line-height: 1.05`; `.type-heading` = 600 weight, `letter-spacing: -0.02em`.
