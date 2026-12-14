@@ -31,13 +31,13 @@ export const SECTIONS = [
   {
     id: "stack",
     nav: "Stack",
-    title: "Tech stack",
+    title: "Tech Stack",
     note: "20+ technologies I work with.",
   },
   {
     id: "now",
     nav: "Now",
-    title: "Current focus",
+    title: "Current Focus",
     note: "What I'm building, reading, and training for right now.",
   },
   {

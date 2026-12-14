@@ -47,6 +47,13 @@
     --accent: 211 100% 44%;
     /* Element numbers, links and focus rings; dark blue inside light glass. */
     --accent-text: 211 100% 78%;
+    /* Periodic-table family tints. */
+    --cat-language: 211 100% 36%;
+    --cat-frontend: 174 80% 27%;
+    --cat-backend: 258 75% 46%;
+    --cat-databases: 28 90% 34%;
+    --cat-agents: 300 70% 38%;
+    --cat-infra: 152 65% 28%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
@@ -67,6 +74,12 @@
       --ink-3: 240 5% 58%;
       /* Brighter link blue so it stays readable on dark glass. */
       --accent-text: 211 100% 70%;
+      --cat-language: 211 100% 70%;
+      --cat-frontend: 174 70% 55%;
+      --cat-backend: 258 90% 78%;
+      --cat-databases: 32 95% 64%;
+      --cat-agents: 300 80% 70%;
+      --cat-infra: 152 60% 55%;
       --paper: 210 33% 9%;
       --surface-2: 0 0% 100% / 0.1;
       --line: 0 0% 100% / 0.12;

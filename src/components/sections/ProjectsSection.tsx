@@ -131,7 +131,7 @@ export const ProjectsSection = () => (
 
     {more.length > 0 && (
       <div className="mt-14">
-        <h3 className="type-heading text-[1.5rem]">More projects</h3>
+        <h3 className="type-heading text-[1.5rem]">More Projects</h3>
         <ul className="mt-4 divide-y divide-line border-y border-line">
           {more.map((project) => (
             <MoreRow key={project.id} project={project} />
