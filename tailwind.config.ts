@@ -1,5 +1,7 @@
 import type { Config } from "tailwindcss";
 
+const system = ["-apple-system", "BlinkMacSystemFont", '"SF Pro Text"', '"SF Pro Display"', '"Helvetica Neue"', "sans-serif"];
+
 export default {
   content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
   prefix: "",
@@ -13,11 +15,11 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['"DM Sans"', "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", "Helvetica", "Arial", "sans-serif"],
-        sans: ['"DM Sans"', "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", "Helvetica", "Arial", "sans-serif"],
-        /** Variable width (wdth 62 to 125): the hero name and company names stretch and condense on it. */
-        wide: ['"Archivo"', '"DM Sans"', "sans-serif"],
-        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+        display: system,
+        sans: system,
+        /** Alias of sans, kept so existing `font-wide` classes compile. */
+        wide: system,
+        mono: ["ui-monospace", '"SF Mono"', "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
