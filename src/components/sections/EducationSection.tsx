@@ -87,15 +87,14 @@ export const EducationSection = () => {
       <div className="mt-14 grid grid-cols-1 gap-12 border-t border-line pt-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16">
         <section>
           <h3 className="type-heading text-[1.125rem]">Coursework</h3>
-          <ul className="mt-5 text-[clamp(1.5rem,2.9vw,2.25rem)] font-bold leading-[1.18] tracking-[-0.025em] text-ink">
-            {education.coursework.map((course, i) => (
-              <li key={course} className="inline">
+          <ul className="mt-4 grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+            {education.coursework.map((course) => (
+              <li
+                key={course}
+                className="flex items-center gap-3 border-b border-[hsl(var(--ink-1)/0.14)] py-3 text-[1.0625rem] leading-snug text-ink"
+              >
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[hsl(var(--accent-text))]" aria-hidden />
                 {course}
-                {i < education.coursework.length - 1 && (
-                  <span className="px-[0.35em] font-normal text-ink-3" aria-hidden>
-                    /
-                  </span>
-                )}
               </li>
             ))}
           </ul>
