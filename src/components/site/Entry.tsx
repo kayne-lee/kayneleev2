@@ -27,8 +27,8 @@ export const Entry = ({ image, title, subtitle, location, meta, body, bullets, c
         <Mark
           image={image}
           alt={subtitle ?? title}
-          sizes="(min-width: 768px) 72px, 64px"
-          className="h-16 w-16 shrink-0 rounded-2xl md:h-[72px] md:w-[72px]"
+          sizes="(min-width: 768px) 144px, 128px"
+          className="h-16 w-32 shrink-0 rounded-2xl bg-white/85 md:h-[72px] md:w-36"
         />
       )}
       <div className="min-w-0">
@@ -45,7 +45,7 @@ export const Entry = ({ image, title, subtitle, location, meta, body, bullets, c
         <p className="text-[1.0625rem] font-medium leading-snug text-ink">
           {title}
           {current && (
-            <span className="ml-2 inline-flex items-center rounded-full bg-surface-2 px-2.5 py-0.5 font-mono text-[0.7rem] font-normal text-ink-2">
+            <span className="ml-2 inline-flex items-center rounded-full bg-[hsl(var(--glass-strong))] px-2.5 py-0.5 font-mono text-[0.7rem] font-normal text-ink-2 shadow-[inset_0_0_0_1px_hsl(var(--glass-border))]">
               Current
             </span>
           )}

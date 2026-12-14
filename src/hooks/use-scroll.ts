@@ -3,41 +3,6 @@ import { useEffect, useState, type RefObject } from "react";
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * How far the page has scrolled through an element, from 0 (its top at the
- * top of the viewport) to 1 (its bottom at the top). Updates once per frame.
- * Always 0 when the visitor asks for reduced motion, so scroll-linked effects
- * stay still.
- */
-export const useScrollThrough = (ref: RefObject<HTMLElement>) => {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    if (reducedMotion()) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const node = ref.current;
-      if (!node) return;
-      const { top, height } = node.getBoundingClientRect();
-      setProgress(Math.min(1, Math.max(0, -top / height)));
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [ref]);
-
-  return progress;
-};
-
-/**
  * How far an element has travelled through a band across the middle of the
  * viewport: 0 before its top reaches the band, 1 once its bottom has left it.
  * Used for the experience timeline's progress line.

@@ -23,22 +23,22 @@ export const SECTIONS = [
     note: "Things I've built and shipped.",
   },
   {
+    id: "extracurriculars",
+    nav: "Activities",
+    title: "Extracurriculars",
+    note: "Clubs and campus roles.",
+  },
+  {
     id: "stack",
     nav: "Stack",
-    title: "Tech stack",
+    title: "Tech Stack",
     note: "20+ technologies I work with.",
   },
   {
     id: "now",
     nav: "Now",
-    title: "Current focus",
+    title: "Current Focus",
     note: "What I'm building, reading, and training for right now.",
-  },
-  {
-    id: "extracurriculars",
-    nav: "Activities",
-    title: "Extracurriculars",
-    note: "Clubs and campus roles.",
   },
   {
     id: "hobbies",

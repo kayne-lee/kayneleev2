@@ -3,63 +3,93 @@
 @tailwind utilities;
 
 /* ============================================================================
-   EDITORIAL, generous breathing room, crisp type hierarchy, soft light/dark
-   surfaces, and prominent imagery for projects, companies, and photos.
+   GLASS: a fixed grainy blue-green photo wallpaper, one translucent glass
+   material for the bar, cards, tiles, buttons and chips, Apple system type, and
+   one blue accent. Colour tokens are HSL channel triplets: use them as
+   hsl(var(--x)) or hsl(var(--x) / 0.5); glass triplets carry alpha after slash.
    ========================================================================= */
 
 @layer base {
   :root {
     color-scheme: light;
 
-    --ink-1: 240 6% 7%;
-    --ink-2: 240 3% 30%;
-    --ink-3: 240 3% 48%;
+    /* Raw-wallpaper ink is light over the dark photo; glass surfaces below
+       override these to dark ink so the frosted cards keep their contrast. */
+    --ink-1: 0 0% 100%;
+    --ink-2: 210 25% 92%;
+    --ink-3: 210 20% 84%;
     --paper: 0 0% 98.4%;
-    --surface: 0 0% 100%;
-    --surface-2: 240 5% 95.5%;
-    --line: 240 5% 89%;
-    --glass: 0 0% 98.4% / 0.78;
-    --hairline: rgba(0, 0, 0, 0.06);
+    --surface: var(--glass);
+    --surface-2: 0 0% 100% / 0.16;
+    --line: 0 0% 100% / 0.22;
+    --glass: 0 0% 100% / 0.55;
+    --glass-strong: 0 0% 100% / 0.74;
+    --glass-border: 0 0% 100% / 0.68;
+    --glass-shadow:
+      inset 0 1px 0 hsl(0 0% 100% / 0.5),
+      0 12px 32px -16px rgba(8, 20, 27, 0.42),
+      0 1px 3px rgba(8, 20, 27, 0.16);
 
     --background: var(--paper);
     --foreground: var(--ink-1);
-    --card: var(--surface);
+    /* Floating primitives (toasts, tooltips) have no blur, so they stay opaque. */
+    --card: var(--paper);
     --card-foreground: var(--ink-1);
-    --popover: var(--surface);
+    --popover: var(--paper);
     --popover-foreground: var(--ink-1);
-    --primary: var(--ink-1);
-    --primary-foreground: var(--paper);
+    --primary: var(--accent);
+    --primary-foreground: 0 0% 100%;
     --secondary: var(--surface-2);
     --secondary-foreground: var(--ink-1);
     --muted: var(--surface-2);
     --muted-foreground: var(--ink-3);
-    --accent: var(--surface-2);
-    --accent-foreground: var(--ink-1);
+    /* Apple blue: buttons and progress fills. */
+    --accent: 211 100% 44%;
+    /* Element numbers, links and focus rings; dark blue inside light glass. */
+    --accent-text: 211 100% 78%;
+    /* Periodic-table family tints. */
+    --cat-language: 211 100% 36%;
+    --cat-frontend: 174 80% 27%;
+    --cat-backend: 258 75% 46%;
+    --cat-databases: 28 90% 34%;
+    --cat-agents: 300 70% 38%;
+    --cat-infra: 152 65% 28%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
     --border: var(--line);
     --input: var(--line);
-    --ring: var(--ink-1);
+    --ring: var(--accent-text);
     --radius: 0.875rem;
 
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    /* Queen's gold. Only marks progress: never text, never decoration. */
-    --gold: 42 96% 52%;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
       color-scheme: dark;
 
-      --ink-1: 220 20% 97%;
-      --ink-2: 220 8% 80%;
-      --ink-3: 220 9% 58%;
-      --paper: 225 14% 5.5%;
-      --surface: 220 11% 10%;
-      --surface-2: 220 10% 14%;
-      --line: 220 10% 19%;
-      --glass: 225 14% 5.5% / 0.75;
-      --hairline: rgba(255, 255, 255, 0.08);
+      --ink-1: 240 11% 96.5%;
+      --ink-2: 240 5% 65%;
+      --ink-3: 240 5% 58%;
+      /* Brighter link blue so it stays readable on dark glass. */
+      --accent-text: 211 100% 70%;
+      --cat-language: 211 100% 70%;
+      --cat-frontend: 174 70% 55%;
+      --cat-backend: 258 90% 78%;
+      --cat-databases: 32 95% 64%;
+      --cat-agents: 300 80% 70%;
+      --cat-infra: 152 60% 55%;
+      --paper: 210 33% 9%;
+      --surface-2: 0 0% 100% / 0.1;
+      --line: 0 0% 100% / 0.12;
+      --glass: 215 25% 13% / 0.55;
+      --glass-strong: 215 25% 15% / 0.74;
+      --glass-border: 0 0% 100% / 0.14;
+      --glass-shadow:
+        inset 0 1px 0 hsl(0 0% 100% / 0.06),
+        0 12px 32px -16px rgba(0, 0, 0, 0.7),
+        0 1px 3px rgba(0, 0, 0, 0.4);
     }
   }
 }
@@ -70,13 +100,38 @@
   }
 
   html {
-    background-color: hsl(var(--paper));
+    /* The wallpaper's top edge, seen when rubber-banding past the page. */
+    background-color: #435763;
     scroll-padding-top: 6rem;
+  }
+
+  /* Fixed grainy green-blue photo wallpaper; a dark scrim keeps light text AA.
+     On a pseudo-element because iOS ignores background-attachment: fixed. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(rgba(8, 20, 27, 0.5), rgba(8, 20, 27, 0.45)),
+      url("./assets/img/backdrop.jpg") center / cover no-repeat;
+  }
+
+  /* Fine film grain over the photo, matching the reference image's texture. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.16;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
   }
 
   body {
     @apply font-sans antialiased;
-    background: hsl(var(--paper));
     color: hsl(var(--ink-2));
     overflow-x: clip;
     font-size: 1rem;
@@ -88,7 +143,8 @@
   h3,
   h4 {
     color: hsl(var(--ink-1));
-    font-weight: 500;
+    font-weight: 600;
+    text-wrap: balance;
   }
 
   strong {
@@ -97,14 +153,32 @@
   }
 
   ::selection {
-    background: hsl(var(--ink-1));
-    color: hsl(var(--paper));
+    background: hsl(var(--accent));
+    color: #fff;
   }
 
   :focus-visible {
-    outline: 2px solid hsl(var(--ink-1));
+    outline: 2px solid hsl(var(--accent-text));
     outline-offset: 3px;
     border-radius: 6px;
+  }
+
+  /* Dark wallpaper. Must follow the light rules above: a media query adds no
+     specificity, so an earlier match would lose to them. */
+  @media (prefers-color-scheme: dark) {
+    html {
+      background-color: #0c141a;
+    }
+
+    body::before {
+      background:
+        linear-gradient(rgba(8, 16, 22, 0.72), rgba(8, 16, 22, 0.66)),
+        url("./assets/img/backdrop.jpg") center / cover no-repeat;
+    }
+
+    body::after {
+      opacity: 0.12;
+    }
   }
 }
 
@@ -121,33 +195,47 @@
     }
   }
 
+  /* Frosted light surfaces on the dark photo use dark ink in light mode. */
+  @media (prefers-color-scheme: light) {
+    .glass-bar,
+    .surface-card,
+    .btn-ghost {
+      --ink-1: 217 24% 11%;
+      --ink-2: 216 15% 20%;
+      --ink-3: 217 8% 32%;
+      --accent-text: 211 100% 32%;
+    }
+  }
+
   /* Floating glass pill bar */
   .glass-bar {
     background: hsl(var(--glass));
-    -webkit-backdrop-filter: blur(22px) saturate(1.5);
-    backdrop-filter: blur(22px) saturate(1.5);
+    -webkit-backdrop-filter: blur(28px) saturate(1.5);
+    backdrop-filter: blur(28px) saturate(1.5);
     box-shadow:
-      0 0 0 1px var(--hairline),
-      0 10px 30px -12px rgba(0, 0, 0, 0.16);
+      0 0 0 1px hsl(var(--glass-border)),
+      var(--glass-shadow);
   }
 
-  /* Pill buttons */
+  /* Primary button in Apple blue; add .btn-ghost for the glass secondary. */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
-    border-radius: 9999px;
+    border-radius: 0.75rem;
     padding: 0.65rem 1.25rem;
     font-size: 0.9375rem;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1;
-    color: hsl(var(--paper));
-    background: hsl(var(--ink-1));
+    color: #fff;
+    background: hsl(var(--accent));
+    box-shadow: 0 8px 20px -10px hsl(var(--accent) / 0.8);
     transition:
-      opacity 0.2s ease,
-      background-color 0.2s ease,
-      transform 0.2s var(--ease-out);
+      opacity 0.15s ease,
+      background-color 0.15s ease,
+      box-shadow 0.15s ease,
+      transform 0.15s var(--ease-out);
   }
 
   .btn:hover {
@@ -160,20 +248,22 @@
 
   .btn-ghost {
     color: hsl(var(--ink-1));
-    background: hsl(var(--surface));
-    box-shadow: inset 0 0 0 1px hsl(var(--line));
+    background: hsl(var(--glass));
+    box-shadow:
+      inset 0 0 0 1px hsl(var(--glass-border)),
+      var(--glass-shadow);
   }
 
   .btn-ghost:hover {
     opacity: 1;
-    background: hsl(var(--surface-2));
+    background: hsl(var(--glass-strong));
   }
 
   .text-link {
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    color: hsl(var(--ink-1));
+    color: hsl(var(--accent-text));
     font-weight: 500;
   }
 
@@ -182,32 +272,33 @@
     text-underline-offset: 0.22em;
   }
 
-  /* Company marks and logos: crisp white backing with subtle border. */
+  /* Company marks and logos sit on the same glass, slightly denser. */
   .mark {
     display: flex;
     flex: none;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border-radius: 0.75rem;
-    background: #fff;
-    box-shadow:
-      0 0 0 1px var(--hairline),
-      0 2px 8px -2px rgba(0, 0, 0, 0.08);
+    border-radius: 1rem;
+    background: hsl(var(--glass-strong));
+    box-shadow: 0 0 0 1px hsl(var(--glass-border));
   }
 
-  /* Elevated surface card */
+  /* Glass surface card */
   .surface-card {
     border-radius: 1.25rem;
-    background: hsl(var(--surface));
-    border: 1px solid hsl(var(--line));
+    background: hsl(var(--glass));
+    border: 1px solid hsl(var(--glass-border));
+    -webkit-backdrop-filter: blur(28px) saturate(1.5);
+    backdrop-filter: blur(28px) saturate(1.5);
+    box-shadow: var(--glass-shadow);
     transition:
       border-color 0.2s ease,
       box-shadow 0.2s ease;
   }
 
   .surface-card:hover {
-    border-color: hsl(var(--ink-3) / 0.55);
+    border-color: hsl(var(--ink-1) / 0.2);
   }
 
   /* Tool logos stay clean and monochrome in both themes. */
@@ -233,7 +324,7 @@
     position: absolute;
     inset: 0 auto 0 0;
     border-radius: 99px;
-    background: hsl(var(--gold));
+    background: hsl(var(--accent));
   }
 
   /* Fade up as a section scrolls into view (Section.tsx adds .is-in). */
@@ -252,39 +343,34 @@
 }
 
 @layer components {
-  /* The site's two heading styles, both on Archivo's width axis, so every
-     heading reads as part of the hero name's family. */
+  /* The site's two heading styles: system font, 600 weight, tight tracking. */
   .type-display {
-    font-family: "Archivo", "DM Sans", sans-serif;
-    font-weight: 800;
-    font-variation-settings: "wdth" 112;
-    letter-spacing: -0.035em;
-    line-height: 0.95;
+    @apply font-sans;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
     color: hsl(var(--ink-1));
   }
 
   .type-heading {
-    font-family: "Archivo", "DM Sans", sans-serif;
-    font-weight: 700;
-    font-variation-settings: "wdth" 106;
+    @apply font-sans;
+    font-weight: 600;
     letter-spacing: -0.02em;
     color: hsl(var(--ink-1));
   }
 
-  /* Experience stage: each new company wipes up into place. */
+  /* Experience stage: each new company fades up into place. */
   .stage-swap {
-    animation: stage-swap 0.6s var(--ease-out) both;
+    animation: stage-swap 0.45s var(--ease-out) both;
   }
 
   @keyframes stage-swap {
     from {
       opacity: 0;
-      clip-path: inset(0 0 100% 0);
-      transform: translateY(0.75rem);
+      transform: translateY(0.5rem);
     }
     to {
       opacity: 1;
-      clip-path: inset(0 0 -10% 0);
       transform: none;
     }
   }

@@ -83,7 +83,7 @@ export const experience: Job[] = [
     location: "Redmond, Washington",
     bullets: [
       "Built a C# and Python benchmarking harness in Azure ML evaluating PermutationSHAP, TreeSHAP, and MC-Oracle explainers on payment risk models for accuracy, stability, and production latency.",
-      "Shipped an incident response agent with tool calling over Kusto telemetry that triages flagged payment decisions, detects model drift and false positive spikes, and routes reviewer-ready summaries.",
+      "Shipped an incident response agent with tool calling over Kusto telemetry that triages flagged payment decisions, detects model drift and false positive spikes, and routes reviewer-ready summaries, cutting reviewer triage time 84% across 500 incidents.",
       "Authored SCOPE jobs on COSMOS distributed compute, building datasets across 24M+ payment predictions.",
       "Scoped agent tool calls to each user's own data access, enforcing per-user authorization across tenants.",
       "Cut false positives 17% with stacked LightGBM ensembles; sampling cut explainer compute 62%.",
@@ -178,11 +178,23 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 15,
+    title: "Tokamak: Every AI Coding Agent Limit in One Ring",
+    short: "Tokamak",
+    description:
+      "A native macOS menu bar app that shows how much room you have left in Claude Code, Codex, Antigravity, Grok, and OpenCode, in one ring. The ring tracks the lowest limit across every connected account, tints amber at 80% used and red at 95%, and lists the 5-hour, weekly, and monthly windows with reset times. It reuses each CLI's saved login, with no API-key screen and no Tokamak account, and is read-only: it reads usage fields, never prompt content, and never writes to the agent folders. SwiftUI, 98 tests, MIT licensed, with a live landing page and demo video.",
+    tech: ["Swift", "SwiftUI", "macOS", "Swift Testing", "GitHub Actions"],
+    link: "github.com/kayne-lee/tokamak",
+    live: "tokamak-eight.vercel.app",
+    image: "tokamak",
+    featured: true,
+  },
+  {
     id: 6,
     title: "Offbeat: Local-First WHOOP 5.0 / MG Companion",
     short: "Offbeat",
     description:
-      "A local-first companion that lets you keep using your WHOOP 5.0 / MG strap after the membership ends. No account, no subscription, no cloud. Syncs directly over Bluetooth (CoreBluetooth via bleak) into a local SQLite database, persisting each chunk before acknowledging it so interrupted syncs never lose data. Computes sleep, HRV, resting HR, recovery, strain, VO₂ max, Offbeat Age, physiological stress, and OLS habit-impact regressions on-device, with a personal IRLS recovery model calibrated against imported WHOOP exports and rolling 28-day MAD anomaly detection. Ships a pure-Python 3×MLP + 4-state HMM sleep-stage classifier trained on PhysioNet polysomnography (68.7% accuracy, κ = 0.477, Macro-F1 = 0.617 in 31-subject LOSO CV), a local React + TypeScript dashboard, an MCP server for AI agents, and optional on-device Hugging Face summaries. Published to PyPI (offbeat) and npm (getoffbeat), with a live browser demo at getoffbeat.vercel.app.",
+      "A local-first companion that lets you keep using your WHOOP 5.0 / MG strap after the membership ends. No account, no subscription, no cloud. Syncs directly over Bluetooth (CoreBluetooth via bleak) into a local SQLite database, persisting each chunk before acknowledging it so interrupted syncs never lose data. Computes sleep, HRV, resting HR, recovery, strain, VO₂ max, Offbeat Age, physiological stress, and OLS habit-impact regressions on-device, with a personal IRLS recovery model calibrated against imported WHOOP exports and rolling 28-day MAD anomaly detection. Ships a pure-Python 3×MLP + 4-state HMM sleep-stage classifier trained on PhysioNet polysomnography (68.7% accuracy, κ = 0.477, Macro-F1 = 0.617 in 31-subject LOSO CV), a local React + TypeScript dashboard, a native SwiftUI macOS menu bar app, an MCP server for AI agents, and optional on-device Hugging Face summaries. Published to PyPI (offbeat) and npm (getoffbeat), with a live browser demo at getoffbeat.vercel.app.",
     tech: [
       "Python",
       "Bluetooth LE (bleak)",
@@ -206,11 +218,23 @@ export const projects: Project[] = [
     title: "Duet: A Coding Agent That Edits Alongside You",
     short: "Duet",
     description:
-      "A coding agent that joins your editor as a Yjs peer, so you can keep typing while it works. A model takes seconds to write a patch, and by the time it lands the file has changed. Duet anchors every line with a CRDT relative position before calling the model, then rebases each search-and-replace edit onto the live document, accepting only an unambiguous match. Any edit that would touch text you changed in the meantime is dropped and reported instead of overwriting you, and undo is scoped per actor, so Ctrl-Z never rolls back the agent's work or yours. The rule that nothing you type is lost is enforced by a conflict-replay suite and 200 seeded fuzz interleavings. Runs on Claude or a local model through Ollama, with a live in-browser demo of the rebase.",
-    tech: ["TypeScript", "Yjs", "CRDT", "CodeMirror", "WebSockets", "Claude API", "Ollama", "Vitest"],
+      "A coding agent that joins your editor as a Yjs peer, so you can keep typing while it works. A model takes seconds to write a patch, and by the time it lands the file has changed. Duet anchors every line with a CRDT relative position before calling the model, then rebases each search-and-replace edit onto the live document, accepting only an unambiguous match. Any edit that would touch text you changed in the meantime is dropped and reported instead of overwriting you, and undo is scoped per actor, so Ctrl-Z never rolls back the agent's work or yours. The rule that nothing you type is lost is enforced by a conflict-replay suite and 200 seeded fuzz interleavings. v0.2 adds real file editing with a request box, per-hunk receipts with retry for dropped edits, a disk guard so it never overwrites changes it did not make, and an OpenCode backend by default alongside Claude and Ollama. Includes a live in-browser demo of the rebase.",
+    tech: ["TypeScript", "Yjs", "CRDT", "CodeMirror", "WebSockets", "OpenCode", "Claude API", "Ollama", "Vitest"],
     link: "github.com/kayne-lee/duet",
     live: "duet-nine-mu.vercel.app",
     image: "duet",
+    featured: true,
+  },
+  {
+    id: 11,
+    title: "Huddle: Multiplayer Workspace for Agent Tasks",
+    short: "Huddle",
+    description:
+      "A multiplayer workspace for agent tasks: someone on the team assigns a task, an agent runs it, everyone watches the run stream live, steers it mid-run, and edits and approves the draft together. Built on Next.js App Router, tRPC v11, Drizzle + Postgres, NextAuth v5 and Tailwind, with runs going through OpenCode so they use whichever provider the CLI is signed in to. Supports orgs and roles, private tasks, autosaving shared drafts with conflict detection, a visible approval signature showing who approved which draft version, retries without duplicate tasks, and org memory from recently approved work.",
+    tech: ["Next.js", "tRPC", "Drizzle", "Postgres", "NextAuth", "Tailwind CSS", "OpenCode", "TypeScript"],
+    link: "github.com/kayne-lee/huddle",
+    live: "site-chi-mocha-49.vercel.app",
+    image: "huddle",
     featured: true,
   },
   {
@@ -262,16 +286,6 @@ export const projects: Project[] = [
     live: "useproviso.dev",
   },
   {
-    id: 11,
-    title: "Huddle: Multiplayer Workspace for Agent Tasks",
-    short: "Huddle",
-    description: "A team assigns a task, a Claude agent runs it, and everyone watches the run stream live, steers it mid-run and reviews the result together.",
-    summary: "A team assigns a task, a Claude agent runs it, and everyone watches the run stream live, steers it mid-run and reviews the result together.",
-    tech: ["Next.js", "tRPC", "Drizzle", "Postgres", "NextAuth"],
-    link: "github.com/kayne-lee/huddle",
-    live: "site-chi-mocha-49.vercel.app",
-  },
-  {
     id: 10,
     title: "Toolsmith: Self-Optimizing MCP Tool Surfaces",
     short: "Toolsmith",
@@ -279,6 +293,42 @@ export const projects: Project[] = [
     summary: "A proxy that rewrites any MCP server's tool descriptions and schemas from usage data, and scores each change on a held-out task set.",
     tech: ["Python", "MCP", "Claude API"],
     link: "github.com/kayne-lee/toolsmith",
+  },
+  {
+    id: 16,
+    title: "SkillForge: Measured-Uplift Registry for Agent Skills",
+    short: "SkillForge",
+    description: "A registry for agent skills where every skill ships with a measured uplift number. Runs paired A/B evaluations against a fixed task suite, reports confidence intervals across models and harnesses, and uses Monte Carlo Shapley estimation to attribute credit inside skill bundles — including where a skill makes an agent worse.",
+    summary: "A registry for agent skills that measures real uplift with paired A/B evals, confidence intervals and Shapley attribution.",
+    tech: ["Python", "Postgres", "Redis", "Docker"],
+    link: "github.com/kayne-lee/skillForge",
+  },
+  {
+    id: 17,
+    title: "Recall: Memory for LLM Agents",
+    short: "Recall",
+    description: "A memory system for LLM agents: episodic and semantic stores with consolidation, contradiction resolution, decay-based forgetting, and a benchmark that measures whether any of it beats stuffing full history into context.",
+    summary: "Episodic and semantic memory for LLM agents with contradiction resolution, decay-based forgetting and a recall/cost benchmark.",
+    tech: ["Python", "SQLite", "sqlite-vec", "sentence-transformers", "Anthropic API"],
+    link: "github.com/kayne-lee/recall",
+  },
+  {
+    id: 18,
+    title: "Coldreach: Reviewed Cold Email for Job Search",
+    short: "Coldreach",
+    description: "A student job-search cold email tool: finds recruiters and founders, drafts short personal emails, shows every recipient and draft, and only sends after you confirm — with follow-ups, dedupe logging and CSV/.eml export.",
+    summary: "Finds recruiters and founders, drafts short personal cold emails, and makes you review every recipient and message before sending.",
+    tech: ["Python", "Hunter API", "SMTP", "uv"],
+    link: "github.com/kayne-lee/coldreach",
+  },
+  {
+    id: 19,
+    title: "Walkforward: Leakage-Resistant Backtesting Engine",
+    short: "Walkforward",
+    description: "An event-driven backtesting engine where strategies structurally cannot see future bars, with purged K-fold cross-validation and embargo, realistic costs, and honest out-of-sample reporting.",
+    summary: "An event-driven backtesting engine with purged K-fold validation, embargo and realistic execution costs.",
+    tech: ["Python", "pandas", "NumPy", "Parquet", "pytest"],
+    link: "github.com/kayne-lee/walkforward",
   },
   {
     id: 12,
@@ -296,10 +346,19 @@ export const projects: Project[] = [
     description:
       "Built by students for students. Nucleus parses syllabi to pull key dates and deliverables, auto-generates a weekly task view, lets you add custom task tiles, syncs deadlines to your calendar, and tracks grades with what-if scenarios. React frontend talks to a Spring Boot API and a Node email service, packaged with Docker and secured with JWT.",
     tech: ["React", "Spring Boot", "Java 17", "Node.js", "SMTP", "PostgreSQL", "Docker", "JWT"],
-    link: "github.com/kayne-lee/nucleusapp",
+    link: "github.com/kayne-lee/team-MC",
     image: "nucleus",
     summary:
       "Syllabus parser, weekly task view and grade tracker for students. React, Spring Boot and Node, in Docker.",
+  },
+  {
+    id: 20,
+    title: "Research: Paper-to-Reproduction Agent Pipeline",
+    short: "Research",
+    description: "A four-stage Claude Code workflow for working through research papers: discover and rank papers, build a learning path, reproduce experiments with an honest reported-vs-reproduced writeup, and rewrite for clarity without changing findings.",
+    summary: "A four-stage Claude Code workflow to discover, learn, reproduce and rewrite research papers.",
+    tech: ["Claude Code", "Python", "LaTeX"],
+    link: "github.com/kayne-lee/research",
   },
   {
     id: 13,
@@ -450,15 +509,21 @@ export const current = {
   projects: [
     {
       id: 1,
-      title: "Advisor Score",
-      description: "Working on deploying advisor score soon, then focusing on learning and studying more ML stuff.",
-      tech: ["AWS", "LangChain", "LLMs"],
+      title: "Tokamak",
+      description: "Shipping a native macOS menu bar app that shows remaining AI coding agent limits across Claude Code, Codex, Antigravity, Grok and OpenCode in one ring.",
+      tech: ["Swift", "SwiftUI", "macOS"],
     },
     {
       id: 2,
-      title: "ML Learning",
-      description: "Diving deeper into machine learning concepts and building AI agents.",
-      tech: ["Python", "ML", "AI"],
+      title: "Duet",
+      description: "Building v0.2 of the CRDT coding agent: real file editing, per-hunk receipts and retry, and an OpenCode backend.",
+      tech: ["TypeScript", "Yjs", "CRDT", "OpenCode"],
+    },
+    {
+      id: 3,
+      title: "Offbeat",
+      description: "Adding a native SwiftUI macOS app with sleep, recovery and strain rings to the subscription-free WHOOP companion.",
+      tech: ["Python", "Swift", "SQLite"],
     },
   ],
   gymProgress: [
@@ -505,7 +570,7 @@ export const current = {
  * get_status tool returns it. Update `updated` whenever you change it.
  */
 export const status = {
-  updated: "2026-11-24",
+  updated: "2026-12-14",
   summary: "Final-year Computer Engineering student at Queen's University, graduating June 2027.",
   lookingFor: "Full-time software engineering roles starting after graduation in 2027.",
   interests: ["AI agents", "ML systems", "Backend and infrastructure"],
@@ -527,7 +592,7 @@ export const faq: { question: string; answer: string }[] = [
   },
   {
     question: "What are you focused on right now?",
-    answer: "Building AI agents and going deeper on machine learning, plus getting AdvisorScore deployed.",
+    answer: "Building developer tools for AI coding agents — Tokamak, Duet and Offbeat — and going deeper on machine learning, while looking for full-time software engineering roles starting in 2027.",
   },
   {
     question: "What's the best way to reach you?",
