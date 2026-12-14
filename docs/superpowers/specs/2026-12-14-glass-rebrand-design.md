@@ -9,7 +9,7 @@ Replace the current bold editorial look on the portfolio with a minimal Apple-st
 
 ## Goals
 
-- Fixed warm stone/sand wallpaper sampled from the reference image's warm tones, with soft white/cream highlights and a warm sand glow along the bottom (revised from the initial slate-blue pass after feedback to use more of the warm background and less blue).
+- Fixed grainy blue-green photo wallpaper (`src/assets/img/backdrop.jpg`, taken from the supplied reference image) under a dark scrim, with a subtle film-grain overlay.
 - One translucent glass material across header, cards, tiles, buttons, and chips: translucent fill, crisp light hairline, `backdrop-filter: blur(28px) saturate(1.5)`, soft blue-black shadow, large radii.
 - Apple system typography: SF Pro system stack, tight-tracked 600-weight headings, small uppercase/quiet metadata; no Google Fonts.
 - Apple blue (`#007aff`) as the single accent; replace the previous gold accent.
@@ -19,7 +19,7 @@ Replace the current bold editorial look on the portfolio with a minimal Apple-st
 
 ## Non-goals
 
-- No content, section order, navigation, route, or data changes.
+- No content, navigation, route, or data changes; only section order changes so Extracurriculars sits directly after Projects.
 - No MCP server changes.
 - No new dependencies.
 - No layout restructure of projects, hobbies, education, experience, now, or contact sections.
@@ -32,9 +32,9 @@ Replace the current bold editorial look on the portfolio with a minimal Apple-st
 
 ## Design decisions
 
-- **Wallpaper:** fixed layered background on `body`: white radial highlight top-left, warm cream radial top-right, warm sand radial bottom, over a light warm stone/sand gradient (`#c9c7bf`, `#d4cec4`, `#dfd5c7`, `#e6d8c4`, `#d5cabd`) with contrast-safe ink ratios on raw wallpaper. Dark mode uses warm near-black with muted sand glows.
+- **Wallpaper:** fixed photo backdrop from the supplied reference image (`src/assets/img/backdrop.jpg`), covered by a dark scrim so raw-wallpaper text is light and readable; a fixed SVG noise layer adds fine grain. Dark mode uses the same photo with a deeper scrim.
 - **Glass tokens:** light glass fill `rgba(255,255,255,0.55)`, strong `0.74`, border `rgba(255,255,255,0.68)`, highlight `rgba(255,255,255,0.5)`; dark glass uses dark translucent fills and `rgba(255,255,255,0.14)` borders. Emphasis via `saturate()` with blur.
-- **Text colors:** dark slate ink on light glass (light mode) and `#f5f5f7`/`#a1a1aa`/`#7c7c85` (dark mode), checked for contrast.
+- **Text colors:** light ink on the raw photo wallpaper; light mode overrides ink tokens to dark slate inside `.glass-bar`, `.surface-card`, and `.btn-ghost` so frosted white cards keep contrast. Dark mode keeps light ink on dark glass.
 - **Typography:** `-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", sans-serif`; mono `ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace`. `.type-display` = 600 weight, `letter-spacing: -0.04em`, `line-height: 1.05`; `.type-heading` = 600 weight, `letter-spacing: -0.02em`.
 - **Accent:** add `--accent: 211 100% 50%` (`#007aff`); use it for primary buttons, links, progress fills, element numbers, and focus rings. Remove `--gold`.
 - **Buttons:** primary = Apple blue with white text and blue-tinted glow, `12px` radius, press `scale(0.98)`; secondary = glass button with light border. Hover transitions `0.15s ease`.

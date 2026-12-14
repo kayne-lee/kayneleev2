@@ -34,7 +34,7 @@ import duet from "./img/duet.png?w=640;1120&format=webp&quality=84&as=picture";
 import yin from "./img/yin.png?w=640;1120&format=webp&quality=84&as=picture";
 import tokamak from "./img/tokamak.png?w=640;1120&format=webp&quality=84&as=picture";
 
-// Extracurricular marks, 48px framed tiles.
+// Extracurricular wordmarks, wide 128–144px tiles.
 import QTMA from "./img/QTMA.png?w=256;384&format=webp&quality=88&as=picture";
 import QMIND from "./img/QMIND.png?w=256;384&format=webp&quality=88&as=picture";
 import ICONS from "./img/ICONS.png?w=256;384&format=webp&quality=88&as=picture";
