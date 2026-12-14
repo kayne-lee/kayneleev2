@@ -45,7 +45,7 @@ export const Entry = ({ image, title, subtitle, location, meta, body, bullets, c
         <p className="text-[1.0625rem] font-medium leading-snug text-ink">
           {title}
           {current && (
-            <span className="ml-2 inline-flex items-center rounded-full bg-surface-2 px-2.5 py-0.5 font-mono text-[0.7rem] font-normal text-ink-2">
+            <span className="ml-2 inline-flex items-center rounded-full bg-[hsl(var(--glass-strong))] px-2.5 py-0.5 font-mono text-[0.7rem] font-normal text-ink-2 shadow-[inset_0_0_0_1px_hsl(var(--glass-border))]">
               Current
             </span>
           )}

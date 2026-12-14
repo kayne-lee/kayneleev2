@@ -1,27 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { Mark } from "@/components/site/Mark";
 import { experience, type Job } from "@/data/portfolio";
-import { useFitWidth } from "@/hooks/use-fit-width";
 import { useScrollAcross } from "@/hooks/use-scroll";
 import { cn } from "@/lib/utils";
 
-const CompanyName = ({ job, className }: { job: Job; className?: string }) => {
-  const { ref, wdth } = useFitWidth(job.company);
-  return (
-    <div className="min-w-0">
-      <h3
-        ref={ref}
-        className={cn(
-          "w-max max-w-none whitespace-nowrap font-wide font-extrabold leading-[0.9] tracking-[-0.04em] text-ink",
-          className,
-        )}
-        style={{ fontVariationSettings: `"wdth" ${wdth}` }}
-      >
-        {job.company}
-      </h3>
-    </div>
-  );
-};
+/**
+ * Wraps rather than being fitted on a width axis, so the size is capped where
+ * the longest one-word name still fills under 90% of the 5fr stage column.
+ */
+const CompanyName = ({ job, className }: { job: Job; className?: string }) => (
+  <div className="min-w-0">
+    <h3 className={cn("type-display", className)}>{job.company}</h3>
+  </div>
+);
 
 const Meta = ({ job }: { job: Job }) => (
   <div className="flex items-center gap-5">
@@ -54,9 +45,9 @@ const Body = ({ job }: { job: Job }) => (
 
 /**
  * On wide screens: a pinned stage on the left names the company being read,
- * in huge type that re-stretches each time it changes, with a gold line that
- * fills as you scroll through the jobs. The full text for each job scrolls by
- * on the right. On phones it is a plain stack with the same type.
+ * in large type, with a blue line that fills as you scroll through the jobs.
+ * The full text for each job scrolls by on the right. On phones it is a plain
+ * stack with the same type.
  */
 export const ExperienceSection = () => {
   const [active, setActive] = useState(0);
@@ -84,17 +75,17 @@ export const ExperienceSection = () => {
       <div className="hidden md:block">
         <div className="sticky top-[18vh]">
           <div key={job.id} className="stage-swap">
-            <CompanyName job={job} className="text-[clamp(3rem,6.4vw,5.5rem)]" />
+            <CompanyName job={job} className="text-[clamp(2.5rem,5.5vw,4.25rem)]" />
             <div className="mt-6">
               <Meta job={job} />
             </div>
           </div>
 
-          {/* The jobs in order, with a gold line for how far you've read. */}
+          {/* The jobs in order, with a blue line for how far you've read. */}
           <ol className="relative mt-12 space-y-2.5 pl-5">
             <span className="absolute inset-y-1 left-0 w-px bg-line" aria-hidden />
             <span
-              className="absolute left-0 top-1 w-px bg-[hsl(var(--gold))]"
+              className="absolute left-0 top-1 w-px bg-accent"
               style={{ height: `calc(${progress} * (100% - 0.5rem))` }}
               aria-hidden
             />
@@ -128,7 +119,7 @@ export const ExperienceSection = () => {
             className="border-t border-line py-10 first:border-t-0 first:pt-0 md:flex md:min-h-[50vh] md:flex-col md:justify-center md:border-t-0 md:py-[8vh] md:first:pt-0"
           >
             <div className="mb-6 md:hidden">
-              <CompanyName job={entry} className="text-[clamp(2.75rem,13vw,4.5rem)]" />
+              <CompanyName job={entry} className="text-[clamp(2.5rem,13vw,4.25rem)]" />
               <div className="mt-5">
                 <Meta job={entry} />
               </div>
