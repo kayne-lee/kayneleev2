@@ -3,11 +3,14 @@ import { identity } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 import { SECTIONS, type SectionId } from "./sections";
 
-const NAV_IDS: SectionId[] = ["experience", "projects", "stack", "education", "now"];
+const NAV_IDS: SectionId[] = ["experience", "projects", "writing", "stack", "education", "now"];
 
 export const Header = () => {
   const { pathname } = useLocation();
-  const navItems = NAV_IDS.map((id) => SECTIONS.find((s) => s.id === id)!);
+  const navItems = NAV_IDS.flatMap((id) => {
+    const section = SECTIONS.find((s) => s.id === id);
+    return section ? [section] : [];
+  });
 
   return (
     <header className="pointer-events-none sticky top-0 z-40 pt-4">
@@ -30,7 +33,7 @@ export const Header = () => {
             <span>{identity.name}</span>
           </Link>
 
-          <nav aria-label="Sections" className="hidden items-center gap-7 md:flex">
+          <nav aria-label="Sections" className="hidden items-center gap-5 md:flex lg:gap-7">
             {navItems.map((section) => {
               const path = `/${section.id}`;
               const active = pathname === path;

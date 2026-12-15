@@ -12,11 +12,13 @@ import { ExtracurricularsSection } from "@/components/sections/ExtracurricularsS
 import { HobbiesSection } from "@/components/sections/HobbiesSection";
 import { NowSection } from "@/components/sections/NowSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { WritingSection } from "@/components/sections/WritingSection";
 
 const BODIES: Record<SectionId, ReactNode> = {
   experience: <ExperienceSection />,
   education: <EducationSection />,
   projects: <ProjectsSection />,
+  writing: <WritingSection />,
   stack: <TechStack />,
   now: <NowSection />,
   extracurriculars: <ExtracurricularsSection />,

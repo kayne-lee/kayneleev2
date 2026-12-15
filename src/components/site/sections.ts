@@ -3,7 +3,9 @@
  * `/<id>`, which scrolls to it. Shared by the router and the header nav, so a
  * link can never point at a section that is not there.
  */
-export const SECTIONS = [
+import { writing } from "@/data/content";
+
+const ALL_SECTIONS = [
   {
     id: "experience",
     nav: "Experience",
@@ -21,6 +23,12 @@ export const SECTIONS = [
     nav: "Projects",
     title: "Projects",
     note: "Things I've built and shipped.",
+  },
+  {
+    id: "writing",
+    nav: "Writing",
+    title: "Writing",
+    note: "Long-form notes on systems, agents, and shipping.",
   },
   {
     id: "extracurriculars",
@@ -48,7 +56,11 @@ export const SECTIONS = [
   },
 ] as const;
 
-export type SectionId = (typeof SECTIONS)[number]["id"];
+export type SectionId = (typeof ALL_SECTIONS)[number]["id"];
+
+export const SECTIONS = ALL_SECTIONS.filter(
+  (section) => section.id !== "writing" || writing.posts.length > 0,
+);
 
 /**
  * Every page in order: the hero, each section, then contact. The scroll-spy
