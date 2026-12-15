@@ -46,6 +46,14 @@ export const identity = {
       href: "https://github.com/kayne-lee",
     },
     {
+      label: "kaynelee.substack.com",
+      short: "Substack",
+      displayName: "Substack",
+      prefix: "",
+      handle: "kaynelee.substack.com",
+      href: "https://kaynelee.substack.com/",
+    },
+    {
       label: "open.spotify.com/user/kaynelee9621",
       short: "Spotify",
       displayName: "Spotify",
