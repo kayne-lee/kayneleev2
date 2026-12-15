@@ -587,8 +587,18 @@ export type Post = {
 
 /** Newest first. The first post marked featured becomes the lead card. */
 export const writing: { substackUrl: string; posts: Post[] } = {
-  substackUrl: "https://substack.com/@kaynelee",
-  posts: [],
+  substackUrl: "https://kaynelee.substack.com/",
+  posts: [
+    {
+      title: "I built my own WHOOP app because $260 a year was too much",
+      excerpt:
+        "Offbeat keeps a WHOOP 5.0 / MG strap working after the membership ends, with local Bluetooth sync and no cloud account.",
+      date: "Dec 2026",
+      readTime: "9 min read",
+      url: "https://kaynelee.substack.com/p/i-built-my-own-whoop-app-because",
+      featured: true,
+    },
+  ],
 };
 
 /**
