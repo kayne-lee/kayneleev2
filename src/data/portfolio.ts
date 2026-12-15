@@ -37,3 +37,4 @@ export const hobbies: Hobby[] = content.hobbies.map(withImage);
 export const extracurriculars: Activity[] = content.extracurriculars.map(withImage);
 
 export const current = { ...content.current, books: content.current.books.map(withImage) };
+export const writing = content.writing;

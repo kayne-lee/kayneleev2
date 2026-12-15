@@ -576,6 +576,21 @@ export const status = {
   interests: ["AI agents", "ML systems", "Backend and infrastructure"],
 };
 
+export type Post = {
+  title: string;
+  excerpt: string;
+  date: string;
+  readTime: string;
+  url: string;
+  featured?: boolean;
+};
+
+/** Newest first. The first post marked featured becomes the lead card. */
+export const writing: { substackUrl: string; posts: Post[] } = {
+  substackUrl: "https://substack.com/@kaynelee",
+  posts: [],
+};
+
 /**
  * Questions people (and their assistants) tend to ask. Returned by the MCP
  * server's faq tool. Answers are in Kayne's own voice.
