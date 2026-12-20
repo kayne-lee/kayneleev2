@@ -187,14 +187,14 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 15,
-    title: "Tokamak: Every AI Coding Agent Limit in One Ring",
-    short: "Tokamak",
+    title: "Ora: Every AI Coding Agent Limit in One Ring",
+    short: "Ora",
     description:
-      "A native macOS menu bar app that shows how much room you have left in Claude Code, Codex, Antigravity, Grok, and OpenCode, in one ring. The ring tracks the lowest limit across every connected account, tints amber at 80% used and red at 95%, and lists the 5-hour, weekly, and monthly windows with reset times. It reuses each CLI's saved login, with no API-key screen and no Tokamak account, and is read-only: it reads usage fields, never prompt content, and never writes to the agent folders. SwiftUI, 98 tests, MIT licensed, with a live landing page and demo video.",
+      "A native macOS menu bar app that shows how much is left of your Claude Code, Codex, Antigravity, Grok, and OpenCode limits in one ring. The ring follows each service's account with the most left, so draining several logins in turn keeps it calm, and turns amber at 20% left and red at 5%. Click it for each account's 5-hour, weekly, and monthly windows with reset times, plus a pace forecast of roughly when a window runs out, and get a notification at 20% and 5% left. It reuses each CLI's saved login, with no API key or separate account, and is read-only: it reads usage numbers, never prompt content, and never writes to the agent folders. SwiftUI, 105 tests, MIT licensed, with a signed DMG release and a live landing page.",
     tech: ["Swift", "SwiftUI", "macOS", "Swift Testing", "GitHub Actions"],
-    link: "github.com/kayne-lee/tokamak",
-    live: "tokamak-eight.vercel.app",
-    image: "tokamak",
+    link: "github.com/kayne-lee/ora",
+    live: "ora-mac.vercel.app",
+    image: "ora",
     featured: true,
   },
   {
@@ -517,8 +517,8 @@ export const current = {
   projects: [
     {
       id: 1,
-      title: "Tokamak",
-      description: "Shipping a native macOS menu bar app that shows remaining AI coding agent limits across Claude Code, Codex, Antigravity, Grok and OpenCode in one ring.",
+      title: "Ora",
+      description: "Renamed Tokamak to Ora and shipped 0.2.0: a native macOS menu bar app that shows remaining AI coding agent limits across Claude Code, Codex, Antigravity, Grok and OpenCode in one ring.",
       tech: ["Swift", "SwiftUI", "macOS"],
     },
     {
@@ -625,7 +625,7 @@ export const faq: { question: string; answer: string }[] = [
   },
   {
     question: "What are you focused on right now?",
-    answer: "Building developer tools for AI coding agents — Tokamak, Duet and Offbeat — and going deeper on machine learning, while looking for full-time software engineering roles starting in 2027.",
+    answer: "Building developer tools for AI coding agents — Ora, Duet and Offbeat — and going deeper on machine learning, while looking for full-time software engineering roles starting in 2027.",
   },
   {
     question: "What's the best way to reach you?",
