@@ -34,6 +34,7 @@ import duet from "./img/duet.png?w=640;1120&format=webp&quality=84&as=picture";
 import yin from "./img/yin.png?w=640;1120&format=webp&quality=84&as=picture";
 import ora from "./img/ora.png?w=640;1120&format=webp&quality=84&as=picture";
 import huddle from "./img/huddle.png?w=640;1120&format=webp&quality=84&as=picture";
+import factory from "./img/factory.png?w=640;1120&format=webp&quality=84&as=picture";
 
 // Extracurricular wordmarks, wide 128–144px tiles.
 import QTMA from "./img/QTMA.png?w=256;384&format=webp&quality=88&as=picture";
@@ -76,6 +77,7 @@ export const IMAGES = {
   duet,
   ora,
   huddle,
+  factory,
   QTMA,
   QMIND,
   ICONS,

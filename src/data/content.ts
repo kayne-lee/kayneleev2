@@ -246,6 +246,18 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: 21,
+    title: "Kayne's Factory: Sandboxed Local Agent Swarms on Apple Silicon",
+    short: "Factory",
+    description:
+      "A local-first command center for multi-agent research, ideation and coding swarms that runs entirely on Ollama, so there are no API costs. A session starts with a short set of clarifying questions, then the Orchestrator spawns parallel subagents, waits on them, merges their branches, reads what they wrote and loops across waves on its own. Every subagent runs in its own git worktree inside a macOS Seatbelt jail that blocks reads of your home folder and writes to .git/hooks and .git/config, so a worker can't plant code that runs on your next commit. The web UI binds only to localhost with Host allowlisting, Origin and CSRF token checks and a strict CSP, sessions push only to your own private repo and refuse to push to the public one, and a pre-commit hook blocks secrets. Light mode runs a 9B model at low priority so the laptop stays usable, and Overnight mode runs a 30B model with sleep blocked. MIT licensed, with CI, UI, security and sandbox test suites and a live landing page.",
+    tech: ["Python", "FastAPI", "Ollama", "macOS Seatbelt", "Git worktrees", "WebSockets", "uv", "GitHub Actions"],
+    link: "github.com/kayne-lee/kaynes-factory",
+    live: "kaynes-factory.vercel.app",
+    image: "factory",
+    featured: true,
+  },
+  {
     id: 7,
     title: "Year in Notes: A Wrapped-Style Recap for Obsidian",
     short: "Year in Notes",
